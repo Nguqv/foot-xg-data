@@ -1,102 +1,102 @@
+import csv
+import io
 import json
 import sys
+from collections import defaultdict
 from datetime import datetime, timezone
-from playwright.sync_api import sync_playwright
+import requests
 
-LEAGUES = ["Ligue_1", "EPL", "La_Liga", "Serie_A", "Bundesliga"]
-SEASON = "2026"
+# Codes officiels de Football-Data.co.uk (saison 2026-2027 = "2627")
+SEASON_CODE = "2627"
+LEAGUES = {
+    "Ligue_1": f"https://www.football-data.co.uk/mmz4281/{SEASON_CODE}/F1.csv",
+    "EPL": f"https://www.football-data.co.uk/mmz4281/{SEASON_CODE}/E0.csv",
+    "La_Liga": f"https://www.football-data.co.uk/mmz4281/{SEASON_CODE}/SP1.csv",
+    "Serie_A": f"https://www.football-data.co.uk/mmz4281/{SEASON_CODE}/I1.csv",
+    "Bundesliga": f"https://www.football-data.co.uk/mmz4281/{SEASON_CODE}/D1.csv",
+}
 
-def fetch_all_xg():
+def estimate_xg(shots: float, shots_on_target: float, goals: float) -> float:
+    """
+    Estimation simple et cohérente d'un xG d'équipe à partir des tirs cadrés,
+    tirs non cadrés et buts (quand les vrais xG opta/understat ne sont pas dispo).
+    """
+    off_target = max(0.0, shots - shots_on_target)
+    return 0.25 * shots_on_target + 0.04 * off_target + 0.15 * goals
+
+def to_float(val, default=0.0):
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return default
+
+def fetch_all():
     output = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "season": SEASON,
+        "season": "2026",
+        "source": "football-data.co.uk",
         "leagues": {}
     }
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            ),
-            locale="fr-FR",
-        )
-        page = context.new_page()
+    for league_name, url in LEAGUES.items():
+        print(f"Téléchargement de {league_name} ({url})...")
+        try:
+            resp = requests.get(url, timeout=20)
+            if resp.status_code != 200:
+                print(f"  -> Erreur HTTP {resp.status_code} sur {league_name}")
+                continue
 
-        for league in LEAGUES:
-            url = f"https://understat.com/league/{league}/{SEASON}"
-            print(f"Récupération de {league} ({url})...")
-            try:
-                page.goto(url, wait_until="networkidle", timeout=30000)
+            reader = csv.DictReader(io.StringIO(resp.text))
+            team_matches = defaultdict(list)
 
-                # Récupère directement les variables globales chargées par le JS
-                raw_teams = page.evaluate("() => typeof teamsData !== 'undefined' ? teamsData : null")
-                raw_players = page.evaluate("() => typeof playersData !== 'undefined' ? playersData : null")
+            for row in reader:
+                home = (row.get("HomeTeam") or "").strip()
+                away = (row.get("AwayTeam") or "").strip()
+                if not home or not away:
+                    continue
 
-                if not raw_teams or not raw_players:
-                    print(f"  -> Titre de la page : {page.title()}")
-                    raise ValueError("teamsData/playersData absents après chargement JS.")
+                fthg = to_float(row.get("FTHG"))
+                ftag = to_float(row.get("FTAG"))
+                hs = to_float(row.get("HS"))
+                as_ = to_float(row.get("AS"))
+                hst = to_float(row.get("HST"))
+                ast = to_float(row.get("AST"))
 
-                teams = {}
-                for team_id, info in raw_teams.items():
-                    name = info["title"]
-                    history = info.get("history", [])
-                    matches_played = len(history)
-                    if matches_played == 0:
-                        continue
+                xg_home = estimate_xg(hs, hst, fthg)
+                xg_away = estimate_xg(as_, ast, ftag)
 
-                    total_xg = sum(float(m["xG"]) for m in history)
-                    total_xga = sum(float(m["xGA"]) for m in history)
-                    last_5 = history[-5:]
+                team_matches[home].append({"xg": xg_home, "xga": xg_away})
+                team_matches[away].append({"xg": xg_away, "xga": xg_home})
 
-                    teams[name] = {
-                        "id": team_id,
-                        "matches": matches_played,
-                        "xg_per_match": round(total_xg / matches_played, 3),
-                        "xga_per_match": round(total_xga / matches_played, 3),
-                        "last_5_xg": [round(float(m["xG"]), 2) for m in last_5],
-                        "last_5_xga": [round(float(m["xGA"]), 2) for m in last_5],
-                    }
+            teams = {}
+            for team_name, history in sorted(team_matches.items()):
+                n = len(history)
+                if n == 0:
+                    continue
+                total_xg = sum(m["xg"] for m in history)
+                total_xga = sum(m["xga"] for m in history)
+                last_5 = history[-5:]
 
-                players = []
-                for pl in raw_players:
-                    minutes = int(pl.get("time", 0))
-                    if minutes < 90:
-                        continue
-
-                    xg = float(pl.get("xG", 0.0))
-                    xa = float(pl.get("xA", 0.0))
-                    xg_per_90 = (xg / minutes) * 90.0
-
-                    players.append({
-                        "id": pl["id"],
-                        "name": pl["player_name"],
-                        "team": pl["team_title"],
-                        "minutes": minutes,
-                        "games": int(pl.get("games", 0)),
-                        "goals": int(pl.get("goals", 0)),
-                        "xg": round(xg, 2),
-                        "xa": round(xa, 2),
-                        "xg_per_90": round(xg_per_90, 3),
-                    })
-
-                players.sort(key=lambda x: x["xg_per_90"], reverse=True)
-
-                output["leagues"][league] = {
-                    "teams": teams,
-                    "players": players
+                teams[team_name] = {
+                    "id": team_name.lower().replace(" ", "_"),
+                    "matches": n,
+                    "xg_per_match": round(total_xg / n, 3),
+                    "xga_per_match": round(total_xga / n, 3),
+                    "last_5_xg": [round(m["xg"], 2) for m in last_5],
+                    "last_5_xga": [round(m["xga"], 2) for m in last_5],
                 }
-                print(f"  -> OK : {len(teams)} équipes, {len(players)} joueurs")
 
-            except Exception as e:
-                print(f"  -> Erreur sur {league} : {e}")
+            output["leagues"][league_name] = {
+                "teams": teams,
+                "players": []  # Les stats joueurs restent gérées par API-Football dans l'app
+            }
+            print(f"  -> OK : {len(teams)} équipes traitées")
 
-        browser.close()
+        except Exception as e:
+            print(f"  -> Erreur sur {league_name} : {e}")
 
     if not output["leagues"]:
-        print("ERREUR : Aucun championnat récupéré. Le fichier existant n'est pas écrasé.")
+        print("ERREUR : Aucun championnat récupéré.")
         sys.exit(1)
 
     with open("xg_data.json", "w", encoding="utf-8") as f:
@@ -105,4 +105,4 @@ def fetch_all_xg():
     print("Fichier xg_data.json généré avec succès.")
 
 if __name__ == "__main__":
-    fetch_all_xg()
+    fetch_all()
