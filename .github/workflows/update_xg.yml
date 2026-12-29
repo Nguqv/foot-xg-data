@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Installer understatapi
-        run: pip install --no-cache-dir understatapi
+      - name: Installer requests
+        run: pip install --no-cache-dir requests
 
       - name: Exécuter le script
         run: python fetch_understat.py
