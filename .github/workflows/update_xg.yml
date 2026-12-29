@@ -2,8 +2,8 @@ name: Update Understat xG JSON
 
 on:
   schedule:
-    # Exécution automatique chaque jour à 06:00 UTC
-    - cron: "0 6 * * *"
+    # Exécution automatique toutes les 3 heures (00h, 03h, 06h, 09h, 12h, 15h, 18h, 21h UTC)
+    - cron: "0 */3 * * *"
   workflow_dispatch: # Permet un lancement manuel depuis GitHub
 
 permissions:
