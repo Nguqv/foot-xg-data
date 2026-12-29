@@ -1,32 +1,45 @@
-import codecs
 import json
-import re
 import sys
 from datetime import datetime, timezone
 import requests
 
 LEAGUES = ["Ligue_1", "EPL", "La_Liga", "Serie_A", "Bundesliga"]
-SEASON = "2026"  # Saison 2026-2027
+SEASON = "2026"
 
-HEADERS = {
+BASE_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/131.0.0.0 Safari/537.36"
     ),
     "Accept-Language": "en-US,en;q=0.9,fr;q=0.8",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
-def extract_json_var(html: str, var_name: str):
-    """Extrait un bloc JSON encodé en escape unicode depuis le HTML d'Understat."""
-    pattern = rf"var\s+{var_name}\s*=\s*JSON\.parse\('([^']+)'\)"
-    match = re.search(pattern, html)
-    if not match:
-        raise ValueError(f"Variable '{var_name}' introuvable dans la page HTML.")
-    raw = match.group(1)
-    decoded = codecs.decode(raw, "unicode_escape")
-    return json.loads(decoded)
+def fetch_league_json(session: requests.Session, league: str, season: str):
+    # 1. On visite d'abord la page du championnat pour récupérer les cookies de session
+    page_url = f"https://understat.com/league/{league}/{season}"
+    session.get(page_url, headers=BASE_HEADERS, timeout=20)
+
+    # 2. On appelle l'endpoint JSON direct utilisé par le front-end Understat
+    api_url = f"https://understat.com/getLeagueData/{league}/{season}"
+    ajax_headers = {
+        **BASE_HEADERS,
+        "X-Requested-With": "XMLHttpRequest",
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+        "Referer": page_url,
+    }
+    resp = session.get(api_url, headers=ajax_headers, timeout=20)
+    print(f"  -> HTTP {resp.status_code} ({len(resp.text)} caractères) | Content-Type: {resp.headers.get('Content-Type')}")
+
+    if resp.status_code != 200:
+        raise ValueError(f"HTTP {resp.status_code}")
+
+    if not resp.text.strip().startswith("{"):
+        # Affiche le début de la réponse pour voir si c'est un blocage Cloudflare/HTML
+        snippet = resp.text[:200].replace("\n", " ")
+        raise ValueError(f"Réponse non-JSON reçue : {snippet}")
+
+    return resp.json()
 
 def fetch_all_xg():
     output = {
@@ -36,20 +49,13 @@ def fetch_all_xg():
     }
 
     session = requests.Session()
-    session.headers.update(HEADERS)
 
     for league in LEAGUES:
-        url = f"https://understat.com/league/{league}/{SEASON}"
-        print(f"Récupération de {league} ({url})...")
+        print(f"Récupération de {league} ({SEASON})...")
         try:
-            resp = session.get(url, timeout=20)
-            print(f"  -> HTTP {resp.status_code} ({len(resp.text)} caractères)")
-            if resp.status_code != 200:
-                print(f"  -> Erreur HTTP {resp.status_code} sur {league}")
-                continue
-
-            raw_teams = extract_json_var(resp.text, "teamsData")
-            raw_players = extract_json_var(resp.text, "playersData")
+            data = fetch_league_json(session, league, SEASON)
+            raw_teams = data.get("teams", {})
+            raw_players = data.get("players", [])
 
             teams = {}
             for team_id, info in raw_teams.items():
