@@ -1,10 +1,32 @@
+import codecs
 import json
+import re
+import sys
 from datetime import datetime, timezone
-from understatapi import UnderstatClient
+import requests
 
-# Championnats disponibles sur Understat : EPL, La_Liga, Bundesliga, Serie_A, Ligue_1
 LEAGUES = ["Ligue_1", "EPL", "La_Liga", "Serie_A", "Bundesliga"]
 SEASON = "2026"  # Saison 2026-2027
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9,fr;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+
+def extract_json_var(html: str, var_name: str):
+    """Extrait un bloc JSON encodé en escape unicode depuis le HTML d'Understat."""
+    pattern = rf"var\s+{var_name}\s*=\s*JSON\.parse\('([^']+)'\)"
+    match = re.search(pattern, html)
+    if not match:
+        raise ValueError(f"Variable '{var_name}' introuvable dans la page HTML.")
+    raw = match.group(1)
+    decoded = codecs.decode(raw, "unicode_escape")
+    return json.loads(decoded)
 
 def fetch_all_xg():
     output = {
@@ -13,17 +35,22 @@ def fetch_all_xg():
         "leagues": {}
     }
 
-    with UnderstatClient() as understat:
-        for league in LEAGUES:
-            print(f"Récupération de {league} ({SEASON})...")
-            try:
-                raw_teams = understat.league(league=league).get_team_data(season=SEASON)
-                raw_players = understat.league(league=league).get_player_data(season=SEASON)
-            except Exception as e:
-                print(f"Erreur sur {league} : {e}")
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    for league in LEAGUES:
+        url = f"https://understat.com/league/{league}/{SEASON}"
+        print(f"Récupération de {league} ({url})...")
+        try:
+            resp = session.get(url, timeout=20)
+            print(f"  -> HTTP {resp.status_code} ({len(resp.text)} caractères)")
+            if resp.status_code != 200:
+                print(f"  -> Erreur HTTP {resp.status_code} sur {league}")
                 continue
 
-            # 1. Traitement des équipes (xG, xGA et historique récent)
+            raw_teams = extract_json_var(resp.text, "teamsData")
+            raw_players = extract_json_var(resp.text, "playersData")
+
             teams = {}
             for team_id, info in raw_teams.items():
                 name = info["title"]
@@ -45,7 +72,6 @@ def fetch_all_xg():
                     "last_5_xga": [round(float(m["xGA"]), 2) for m in last_5],
                 }
 
-            # 2. Traitement des joueurs (uniquement ceux avec >= 90 min jouées)
             players = []
             for p in raw_players:
                 minutes = int(p.get("time", 0))
@@ -68,13 +94,20 @@ def fetch_all_xg():
                     "xg_per_90": round(xg_per_90, 3),
                 })
 
-            # Tri des joueurs par xG/90 décroissant
             players.sort(key=lambda x: x["xg_per_90"], reverse=True)
 
             output["leagues"][league] = {
                 "teams": teams,
                 "players": players
             }
+            print(f"  -> OK : {len(teams)} équipes, {len(players)} joueurs")
+
+        except Exception as e:
+            print(f"  -> Erreur sur {league} : {e}")
+
+    if not output["leagues"]:
+        print("ERREUR : Aucun championnat récupéré. Le fichier existant n'est pas écrasé.")
+        sys.exit(1)
 
     with open("xg_data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
