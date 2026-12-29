@@ -22,8 +22,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Installer requests
-        run: pip install --no-cache-dir requests
+      - name: Installer Playwright et Chromium
+        run: |
+          pip install --no-cache-dir playwright
+          playwright install chromium
 
       - name: Exécuter le script
         run: python fetch_understat.py
