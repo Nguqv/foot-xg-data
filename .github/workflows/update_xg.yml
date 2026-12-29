@@ -22,10 +22,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Installer Playwright et Chromium
-        run: |
-          pip install --no-cache-dir playwright
-          playwright install chromium
+      - name: Installer requests
+        run: pip install --no-cache-dir requests
 
       - name: Exécuter le script
         run: python fetch_understat.py
@@ -35,4 +33,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add xg_data.json
-          git diff --staged --quiet || (git commit -m "chore: mise à jour xG Understat" && git pull --rebase origin main && git push)
+          git diff --staged --quiet || (git commit -m "chore: mise à jour xG Football-Data" && git pull --rebase origin main && git push)
