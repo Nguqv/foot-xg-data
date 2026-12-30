@@ -1,19 +1,26 @@
-"""Génère xg_data.json pour PronoFoot à partir des CSV de football-data.co.uk.
+"""Génère xg_data.json pour PronoFoot.
 
-Nouveautés par rapport à la première version :
-- "matches" par championnat : date, équipes, score et xG estimés de chaque match ;
-- "elo_start" par équipe : Elo de début de saison, calculé sur la saison précédente ;
-- si un championnat ne se télécharge pas, ses dernières données connues sont conservées.
+Résultats et tirs : football-data.co.uk. Calendrier : fixturedownload.com, avec OpenFootball en secours.
 
-Les champs existants ne changent pas : PronoFoot 1.1 continue de lire ce fichier.
+Par championnat :
+- "teams" : moyennes d'xG par équipe, et "elo_start", l'Elo de début de saison ;
+- "matches" : matchs joués, avec score et xG estimés ;
+- "fixtures" : matchs à venir, avec date et heure en UTC ("time" absent si l'horaire n'est pas connu) ;
+- "fixtures_source" : d'où vient ce calendrier.
+
+Si une source ne répond pas, les dernières données connues sont conservées. Les champs déjà présents ne
+changent pas : les versions précédentes de PronoFoot continuent de lire ce fichier.
 """
 import csv
 import io
 import json
 import os
+import re
 import sys
+import unicodedata
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -22,6 +29,22 @@ SEASON = 2026
 OUTPUT = "xg_data.json"
 BASE_URL = "https://www.football-data.co.uk/mmz4281"
 LEAGUES = {"Ligue_1": "F1", "EPL": "E0", "La_Liga": "SP1", "Serie_A": "I1", "Bundesliga": "D1"}
+
+# Calendrier principal : flux JSON gratuit, sans clé, mis à jour environ une fois par jour.
+FIXTURES_URL = "https://fixturedownload.com/feed/json"
+FIXTURES_SLUG = {"Ligue_1": "ligue-1", "EPL": "epl", "La_Liga": "la-liga", "Serie_A": "serie-a", "Bundesliga": "bundesliga"}
+# Secours : domaine public, sans clé, mais les dates éloignées y restent provisoires.
+BACKUP_URL = "https://raw.githubusercontent.com/openfootball"
+BACKUP_FILES = {
+    "Ligue_1": ("europe/master/france/{season}_fr1.txt", "Europe/Paris"),
+    "EPL": ("england/master/{season}/1-premierleague.txt", "Europe/London"),
+    "La_Liga": ("espana/master/{season}/1-liga.txt", "Europe/Madrid"),
+    "Serie_A": ("italy/master/{season}/1-seriea.txt", "Europe/Rome"),
+    "Bundesliga": ("deutschland/master/{season}/1-bundesliga.txt", "Europe/Berlin"),
+}
+# Au-delà, les horaires changent encore et la forme actuelle ne dit plus grand-chose.
+FIXTURES_DAYS = 30
+HEADERS = {"User-Agent": "foot-xg-data (+https://github.com/Nguqv/foot-xg-data)"}
 
 # Mêmes réglages Elo que l'application (ModelConstants.kt et EloEngine.kt) : à garder identiques.
 ELO_MEAN = 1500.0
@@ -147,6 +170,165 @@ def summarise(matches: list, elo_start: dict) -> dict:
     return teams
 
 
+# --- Rapprochement des noms : mêmes règles que TeamNameMatcher.kt, à garder identiques.
+
+NOISE = set(
+    "fc cf ac as afc sc ssc us ud cd rc rcd sd ca ogc losc sv vfb vfl tsg fsv bc acf calcio club stade de del".split()
+)
+ALIASES = {
+    "paris fc": "paris fc", "paris saint germain": "paris sg", "psg": "paris sg", "olympique lyonnais": "lyon",
+    "stade rennais": "rennes", "rennais": "rennes", "brestois": "brest", "havre athletic": "le havre",
+    "manchester city": "man city", "manchester united": "man united", "manchester utd": "man united",
+    "man utd": "man united", "nottingham forest": "nottm forest", "spurs": "tottenham",
+    "wolverhampton wanderers": "wolves", "wolverhampton": "wolves", "athletic club": "ath bilbao",
+    "athletic": "ath bilbao", "athletic bilbao": "ath bilbao", "atletico madrid": "ath madrid",
+    "espanyol": "espanol", "espanyol barcelona": "espanol", "deportivo": "la coruna", "r racing": "santander",
+    "inter milan": "inter", "internazionale": "inter", "internazionale milano": "inter",
+    "eintracht frankfurt": "ein frankfurt", "borussia monchengladbach": "mgladbach",
+    "monchengladbach": "mgladbach", "bayern": "bayern munich", "bayern munchen": "bayern munich",
+    "cologne": "koln", "hamburger": "hamburg",
+}
+
+
+def canonical(name: str) -> str:
+    """Minuscules, sans accents, sans ponctuation, sans sigles ni années."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", name) if unicodedata.category(c) != "Mn").lower()
+    plain = re.sub("['’`]", "", plain.replace("ß", "ss").replace("ø", "o"))
+    plain = re.sub("[^a-z0-9]+", " ", plain).strip()
+    if plain in ALIASES:
+        return ALIASES[plain]
+    stripped = " ".join(w for w in plain.split() if w not in NOISE and not w.isdigit())
+    return ALIASES.get(stripped, stripped or plain)
+
+
+def match_names(names, candidates) -> dict:
+    """Associe chaque nom à une équipe de "teams". Dans le doute, n'associe pas."""
+    def same(a, b):
+        return a == b
+
+    def contains(a, b):
+        x, y = set(a.split()), set(b.split())
+        small = x if len(x) <= len(y) else y
+        return any(len(w) >= 4 for w in small) and (x <= y or y <= x)
+
+    found = {}
+    for accept in (same, contains):
+        proposals = defaultdict(list)
+        for name in names:
+            if name in found:
+                continue
+            options = [c for c in candidates if accept(canonical(name), canonical(c))]
+            if len(options) == 1 and options[0] not in found.values():
+                proposals[options[0]].append(name)
+        found.update({claims[0]: team for team, claims in proposals.items() if len(claims) == 1})
+    return found
+
+
+# --- Calendrier
+
+
+def fixture(moment: datetime, has_time: bool, home: str, away: str) -> dict:
+    row = {"date": moment.strftime("%Y-%m-%d")}
+    if has_time:
+        row["time"] = moment.strftime("%H:%M")
+    return {**row, "home": home, "away": away}
+
+
+def read_feed(rows) -> list:
+    """Flux de fixturedownload.com : heures déjà en UTC, score vide tant que le match n'est pas joué."""
+    fixtures = []
+    for r in rows:
+        if r.get("HomeTeamScore") is not None or r.get("AwayTeamScore") is not None:
+            continue
+        try:
+            moment = datetime.strptime(r["DateUtc"], "%Y-%m-%d %H:%M:%SZ")
+            fixtures.append(fixture(moment, True, r["HomeTeam"].strip(), r["AwayTeam"].strip()))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return fixtures
+
+
+DAY = re.compile(r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*\s+([A-Z][a-z]{2})\w*\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
+GAME = re.compile(r"^\s+(?:(\d{1,2})[:.](\d{2})\s+)?(\S.*?)\s+v\s+(\S.*?)\s*$")
+
+
+def read_openfootball(text: str, zone: str) -> list:
+    """Texte OpenFootball : une ligne par jour, puis « 20:45  Équipe A  v  Équipe B », en heure locale."""
+    fixtures, day, clock, year = [], None, None, SEASON
+    for line in text.splitlines():
+        if d := DAY.match(line):
+            month = datetime.strptime(d[1], "%b").month
+            year = int(d[3]) if d[3] else SEASON if month >= 7 else SEASON + 1
+            day, clock = datetime(year, month, int(d[2])), None
+        elif day and (g := GAME.match(line)):
+            if g[1]:
+                clock = (int(g[1]), int(g[2]))
+            home, away = g[3], re.split(r"\s{2,}|\s+\d+-\d+", g[4])[0]
+            if clock:
+                local = day.replace(hour=clock[0], minute=clock[1], tzinfo=ZoneInfo(zone))
+                fixtures.append(fixture(local.astimezone(timezone.utc), True, home, away))
+            else:
+                fixtures.append(fixture(day, False, home, away))
+    return fixtures
+
+
+def upcoming(fixtures: list, teams, matches: list, today) -> list:
+    """Garde les matchs non joués des prochains jours, avec les noms d'équipes de "teams"."""
+    names = match_names({f[side] for f in fixtures for side in ("home", "away")}, list(teams))
+    unknown = sorted({f[side] for f in fixtures for side in ("home", "away")} - set(names))
+    if unknown:
+        print(f"  -> Équipes non reconnues dans le calendrier : {', '.join(unknown)}")
+    # En championnat, une affiche ne se joue qu'une fois à domicile : c'est donc un identifiant.
+    done = {(m["home"], m["away"]) for m in matches}
+    first, last = today.isoformat(), (today + timedelta(days=FIXTURES_DAYS)).isoformat()
+    rows = {}
+    for f in fixtures:
+        pair = names.get(f["home"]), names.get(f["away"])
+        if None in pair or pair[0] == pair[1] or pair in done or not first <= f["date"] <= last:
+            continue
+        rows.setdefault(pair, {**f, "home": pair[0], "away": pair[1]})
+    return sorted(rows.values(), key=lambda f: (f["date"], f.get("time", "99"), f["home"]))
+
+
+def fetch_fixtures(name: str, league: dict, known: dict) -> tuple:
+    """Calendrier et sa source. Une panne ici n'empêche jamais la mise à jour des résultats."""
+    today = datetime.now(timezone.utc).date()
+
+    def primary():
+        r = requests.get(f"{FIXTURES_URL}/{FIXTURES_SLUG[name]}-{SEASON}", headers=HEADERS, timeout=20)
+        r.raise_for_status()
+        rows = read_feed(r.json())
+        if not rows:
+            raise ValueError("flux vide")
+        return rows
+
+    def previous():
+        # Un horaire connu il y a quelques jours vaut mieux qu'une date provisoire.
+        if known.get("fixtures_source") != "fixturedownload.com" or not known.get("fixtures"):
+            raise ValueError("aucun calendrier conservé")
+        return known["fixtures"]
+
+    def backup():
+        path, zone = BACKUP_FILES[name]
+        season = f"{SEASON}-{(SEASON + 1) % 100:02d}"
+        r = requests.get(f"{BACKUP_URL}/{path.format(season=season)}", headers=HEADERS, timeout=20)
+        r.raise_for_status()
+        return read_openfootball(r.content.decode("utf-8"), zone)
+
+    # Essais dans l'ordre ; un calendrier vide n'est accepté qu'en dernier recours (trêve).
+    for source, load in (("fixturedownload.com", primary), ("fixturedownload.com", previous), ("openfootball", backup)):
+        try:
+            rows = upcoming(load(), league["teams"], league.get("matches", []), today)
+        except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as e:
+            print(f"  -> Calendrier {source} ({load.__name__}) indisponible : {e}")
+            continue
+        if rows:
+            print(f"  -> Calendrier : {len(rows)} matchs à venir ({source}, {load.__name__})")
+            return rows, source
+    print("  -> Aucun match à venir trouvé")
+    return [], None
+
+
 def load_previous() -> dict:
     """Championnats du fichier déjà publié, s'il concerne la même saison."""
     try:
@@ -176,10 +358,12 @@ def to_json(data: dict) -> str:
     lines = {}
     leagues = {}
     for name, league in data["leagues"].items():
-        key = f"@@{name}@@"
-        rows = [json.dumps(m, ensure_ascii=False) for m in league.get("matches", [])]
-        lines[key] = "[\n        " + ",\n        ".join(rows) + "\n      ]" if rows else "[]"
-        leagues[name] = {**league, "matches": key}
+        leagues[name] = dict(league)
+        for field in ("matches", "fixtures"):
+            key = f"@@{name}.{field}@@"
+            rows = [json.dumps(m, ensure_ascii=False) for m in league.get(field, [])]
+            lines[key] = "[\n        " + ",\n        ".join(rows) + "\n      ]" if rows else "[]"
+            leagues[name][field] = key
     text = json.dumps({**data, "leagues": leagues}, ensure_ascii=False, indent=2)
     for key, value in lines.items():
         text = text.replace(json.dumps(key), value)
@@ -199,6 +383,9 @@ def main():
             if name in known:
                 print("  -> Dernières données connues conservées")
                 leagues[name] = known[name]
+        if name in leagues:
+            rows, source = fetch_fixtures(name, leagues[name], known.get(name, {}))
+            leagues[name] = {**leagues[name], "fixtures": rows, "fixtures_source": source}
 
     # Sans aucune donnée neuve, on ne touche pas au fichier : sa date resterait trompeuse.
     if fresh == 0:
