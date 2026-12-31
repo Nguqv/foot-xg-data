@@ -1,6 +1,7 @@
 """Génère xg_data.json pour PronoFoot.
 
-Résultats et tirs : football-data.co.uk. Calendrier : fixturedownload.com, avec OpenFootball en secours.
+Résultats et tirs : football-data.co.uk. Calendrier : fixturedownload.com, avec OpenFootball en secours
+(et seule source pour le Portugal, dont les horaires viennent alors du fichier de cotes).
 
 Par championnat :
 - "teams" : moyennes d'xG par équipe, "elo_start", l'Elo de début de saison, et "attack_start" /
@@ -33,9 +34,10 @@ OUTPUT = "xg_data.json"
 BASE_URL = "https://www.football-data.co.uk/mmz4281"
 # Matchs à venir avec leurs cotes : relevées le vendredi pour le week-end, le mardi pour la semaine.
 ODDS_URL = "https://www.football-data.co.uk/fixtures.csv"
-LEAGUES = {"Ligue_1": "F1", "EPL": "E0", "La_Liga": "SP1", "Serie_A": "I1", "Bundesliga": "D1"}
+LEAGUES = {"Ligue_1": "F1", "EPL": "E0", "La_Liga": "SP1", "Serie_A": "I1", "Bundesliga": "D1",
+           "Liga_Portugal": "P1"}
 
-# Calendrier principal : flux JSON gratuit, sans clé, mis à jour environ une fois par jour.
+# Calendrier principal : flux JSON gratuit, sans clé, mis à jour environ une fois par jour. Il ne couvre pas le Portugal.
 FIXTURES_URL = "https://fixturedownload.com/feed/json"
 FIXTURES_SLUG = {"Ligue_1": "ligue-1", "EPL": "epl", "La_Liga": "la-liga", "Serie_A": "serie-a", "Bundesliga": "bundesliga"}
 # Secours : domaine public, sans clé, mais les dates éloignées y restent provisoires.
@@ -46,6 +48,7 @@ BACKUP_FILES = {
     "La_Liga": ("espana/master/{season}/1-liga.txt", "Europe/Madrid"),
     "Serie_A": ("italy/master/{season}/1-seriea.txt", "Europe/Rome"),
     "Bundesliga": ("deutschland/master/{season}/1-bundesliga.txt", "Europe/Berlin"),
+    "Liga_Portugal": ("europe/master/portugal/{season}_pt1.txt", "Europe/Lisbon"),
 }
 # Au-delà, les horaires changent encore et la forme actuelle ne dit plus grand-chose.
 FIXTURES_DAYS = 30
@@ -143,15 +146,27 @@ def get_text(url: str) -> str:
         return response.content.decode("cp1252", errors="replace")
 
 
+def read_odds_file(text: str) -> dict:
+    """{(championnat, domicile, extérieur): {"odds", "date", "time"}}. Heures britanniques converties en UTC."""
+    found = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        info = {"odds": read_odds(row)}
+        date = to_date(row.get("Date"))
+        try:
+            local = datetime.strptime(f"{date} {(row.get('Time') or '').strip()}", "%Y-%m-%d %H:%M")
+            moment = local.replace(tzinfo=ZoneInfo("Europe/London")).astimezone(timezone.utc)
+            info["date"], info["time"] = moment.strftime("%Y-%m-%d"), moment.strftime("%H:%M")
+        except ValueError:
+            pass
+        found[tuple((row.get(k) or "").strip() for k in ("Div", "HomeTeam", "AwayTeam"))] = info
+    return found
+
+
 def fetch_odds() -> dict:
-    """Cotes des matchs à venir : {(championnat, domicile, extérieur): cotes}. Une panne n'arrête rien."""
+    """Cotes et horaires des matchs à venir. Une panne n'arrête rien."""
     try:
-        rows = csv.DictReader(io.StringIO(get_text(ODDS_URL)))
-        found = {}
-        for row in rows:
-            if odds := read_odds(row):
-                found[(row.get("Div") or "").strip(), (row.get("HomeTeam") or "").strip(), (row.get("AwayTeam") or "").strip()] = odds
-        print(f"Cotes des matchs à venir : {len(found)} matchs, tous championnats")
+        found = read_odds_file(get_text(ODDS_URL))
+        print(f"Cotes des matchs à venir : {sum(1 for i in found.values() if i['odds'])} matchs, tous championnats")
         return found
     except (requests.RequestException, ValueError, csv.Error) as e:
         print(f"Cotes des matchs à venir indisponibles : {e}")
@@ -160,19 +175,23 @@ def fetch_odds() -> dict:
 
 def add_odds(fixtures: list, code: str, odds: dict, known: list) -> list:
     """Ajoute les cotes aux matchs à venir ; à défaut, garde les dernières publiées.
-    La toute première cote d'un match reste dans "odds_open" : elle montre ensuite où va le marché."""
+    La toute première cote d'un match reste dans "odds_open" : elle montre ensuite où va le marché.
+    Un match encore sans horaire prend celui du fichier de cotes."""
     before = {(f["home"], f["away"]): f for f in known if f.get("odds")}
+    today = datetime.now(timezone.utc).date().isoformat()
     rows = []
     for f in fixtures:
         pair = f["home"], f["away"]
-        old = before.get(pair, {})
+        old, info = before.get(pair, {}), odds.get((code, *pair), {})
         row = {k: v for k, v in f.items() if not k.startswith("odds")}
-        if found := odds.get((code, *pair)) or old.get("odds"):
+        if "time" not in row and "time" in info and info["date"] >= today:
+            row = {"date": info["date"], "time": info["time"], "home": f["home"], "away": f["away"]}
+        if found := info.get("odds") or old.get("odds"):
             row["odds"] = found
             row["odds_open"] = old.get("odds_open") or old.get("odds") or found
-            row["odds_open_date"] = old.get("odds_open_date") or datetime.now(timezone.utc).date().isoformat()
+            row["odds_open_date"] = old.get("odds_open_date") or today
         rows.append(row)
-    return rows
+    return sorted(rows, key=lambda f: (f["date"], f.get("time", "99"), f["home"]))
 
 
 def download(code: str, season: int) -> list:
@@ -298,6 +317,14 @@ ALIASES = {
     "hertha berlin": "hertha", "arminia bielefeld": "bielefeld", "nuernberg": "nurnberg", "nuremberg": "nurnberg",
     "fortuna duesseldorf": "fortuna dusseldorf", "greuther fuerth": "greuther furth",
     "spvgg greuther furth": "greuther furth", "rasenballsport leipzig": "rb leipzig", "saint pauli": "st pauli",
+    "sporting": "sp lisbon", "sporting cp": "sp lisbon", "sporting lisbon": "sp lisbon", "sporting lisboa": "sp lisbon",
+    "sporting portugal": "sp lisbon", "sporting clube portugal": "sp lisbon", "sporting clube braga": "sp braga",
+    "braga": "sp braga", "sporting braga": "sp braga", "sport lisboa e benfica": "benfica", "sl benfica": "benfica",
+    "benfica lisboa": "benfica", "vitoria guimaraes": "guimaraes", "vitoria": "guimaraes", "guimaraes": "guimaraes",
+    "estoril praia": "estoril", "gd estoril praia": "estoril", "estrela amadora": "estrela", "cf estrela da amadora": "estrela",
+    "estrela da amadora": "estrela", "casa pia lisbon": "casa pia", "academico viseu": "academico viseu",
+    "academico de viseu": "academico viseu", "avs futebol": "avs", "avs futebol sad": "avs", "avs fs": "avs",
+    "uniao leiria": "leiria", "pacos ferreira": "pacos ferreira", "boavista porto": "boavista", "b sad": "belenenses",
 }
 
 
@@ -406,6 +433,8 @@ def fetch_fixtures(name: str, league: dict, known: dict) -> tuple:
     today = datetime.now(timezone.utc).date()
 
     def primary():
+        if name not in FIXTURES_SLUG:
+            raise ValueError("championnat non couvert")
         r = requests.get(f"{FIXTURES_URL}/{FIXTURES_SLUG[name]}-{SEASON}", headers=HEADERS, timeout=20)
         r.raise_for_status()
         rows = read_feed(r.json())
