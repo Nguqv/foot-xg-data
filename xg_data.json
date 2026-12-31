@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T10:29:01.547066+00:00",
+  "updated_at": "2026-12-31T12:38:05.259053+00:00",
   "season": "2026",
   "source": "football-data.co.uk",
   "leagues": {
@@ -586,22 +586,22 @@
       "teams": {
         "Arsenal": {
           "id": "arsenal",
-          "matches": 17,
-          "xg_per_match": 1.87,
-          "xga_per_match": 1.252,
+          "matches": 18,
+          "xg_per_match": 1.909,
+          "xga_per_match": 1.221,
           "last_5_xg": [
-            2.09,
             1.39,
             2.8,
             2.15,
-            1.98
+            1.98,
+            2.58
           ],
           "last_5_xga": [
             1.51,
-            1.51,
             1.5,
             2.2,
-            0.6
+            0.6,
+            0.68
           ],
           "elo_start": 1631.3,
           "attack_start": 1.23,
@@ -609,22 +609,22 @@
         },
         "Aston Villa": {
           "id": "aston_villa",
-          "matches": 17,
-          "xg_per_match": 1.775,
-          "xga_per_match": 1.701,
+          "matches": 18,
+          "xg_per_match": 1.814,
+          "xga_per_match": 1.813,
           "last_5_xg": [
-            1.7,
             2.8,
             3.26,
             1.25,
-            2.32
+            2.32,
+            2.49
           ],
           "last_5_xga": [
-            1.34,
             1.49,
             0.56,
             1.81,
-            1.2
+            1.2,
+            3.73
           ],
           "elo_start": 1528.3,
           "attack_start": 1.076,
@@ -632,22 +632,22 @@
         },
         "Bournemouth": {
           "id": "bournemouth",
-          "matches": 17,
-          "xg_per_match": 1.893,
-          "xga_per_match": 1.379,
+          "matches": 18,
+          "xg_per_match": 1.919,
+          "xga_per_match": 1.332,
           "last_5_xg": [
-            1.36,
             2.64,
             1.5,
             2.71,
-            1.07
+            1.07,
+            2.36
           ],
           "last_5_xga": [
-            1.23,
             1.38,
             2.8,
             1.06,
-            1.55
+            1.55,
+            0.53
           ],
           "elo_start": 1542.8,
           "attack_start": 1.16,
@@ -655,22 +655,22 @@
         },
         "Brentford": {
           "id": "brentford",
-          "matches": 17,
-          "xg_per_match": 1.582,
-          "xga_per_match": 1.835,
+          "matches": 18,
+          "xg_per_match": 1.651,
+          "xga_per_match": 1.831,
           "last_5_xg": [
-            1.51,
             1.55,
             1.66,
             1.42,
-            0.73
+            0.73,
+            2.81
           ],
           "last_5_xga": [
-            2.09,
             2.3,
             2.35,
             3.46,
-            0.65
+            0.65,
+            1.76
           ],
           "elo_start": 1507.0,
           "attack_start": 0.923,
@@ -678,22 +678,22 @@
         },
         "Brighton": {
           "id": "brighton",
-          "matches": 17,
-          "xg_per_match": 2.211,
+          "matches": 18,
+          "xg_per_match": 2.188,
           "xga_per_match": 1.215,
           "last_5_xg": [
-            1.23,
             0.85,
             2.28,
             3.53,
-            3.12
+            3.12,
+            1.8
           ],
           "last_5_xga": [
-            1.36,
             0.98,
             1.3,
             1.08,
-            0.79
+            0.79,
+            1.22
           ],
           "elo_start": 1507.6,
           "attack_start": 1.035,
@@ -701,22 +701,22 @@
         },
         "Chelsea": {
           "id": "chelsea",
-          "matches": 17,
-          "xg_per_match": 2.041,
-          "xga_per_match": 1.787,
+          "matches": 18,
+          "xg_per_match": 2.162,
+          "xga_per_match": 1.708,
           "last_5_xg": [
-            3.36,
             3.47,
             1.36,
             1.81,
-            1.81
+            1.81,
+            4.21
           ],
           "last_5_xga": [
-            0.93,
             0.78,
             2.31,
             1.25,
-            1.43
+            1.43,
+            0.37
           ],
           "elo_start": 1488.1,
           "attack_start": 1.073,
@@ -724,43 +724,43 @@
         },
         "Coventry": {
           "id": "coventry",
-          "matches": 17,
-          "xg_per_match": 1.406,
-          "xga_per_match": 2.101,
+          "matches": 18,
+          "xg_per_match": 1.426,
+          "xga_per_match": 2.14,
           "last_5_xg": [
-            2.82,
             1.81,
             0.56,
             1.06,
-            1.43
+            1.43,
+            1.76
           ],
           "last_5_xga": [
-            0.94,
             3.55,
             3.26,
             2.71,
-            1.81
+            1.81,
+            2.81
           ],
           "elo_start": 1404.3
         },
         "Crystal Palace": {
           "id": "crystal_palace",
-          "matches": 17,
-          "xg_per_match": 1.364,
-          "xga_per_match": 2.438,
+          "matches": 18,
+          "xg_per_match": 1.318,
+          "xga_per_match": 2.433,
           "last_5_xg": [
-            0.93,
             1.49,
             1.5,
             1.42,
-            0.6
+            0.6,
+            0.53
           ],
           "last_5_xga": [
-            3.36,
             2.8,
             2.83,
             1.99,
-            1.98
+            1.98,
+            2.36
           ],
           "elo_start": 1461.5,
           "attack_start": 0.88,
@@ -768,22 +768,22 @@
         },
         "Everton": {
           "id": "everton",
-          "matches": 17,
-          "xg_per_match": 1.604,
-          "xga_per_match": 1.785,
+          "matches": 18,
+          "xg_per_match": 1.574,
+          "xga_per_match": 1.718,
           "last_5_xg": [
-            1.34,
             2.36,
             1.3,
             1.1,
-            1.14
+            1.14,
+            1.07
           ],
           "last_5_xga": [
-            1.7,
             2.16,
             2.28,
             2.07,
-            1.79
+            1.79,
+            0.57
           ],
           "elo_start": 1478.0,
           "attack_start": 0.909,
@@ -791,22 +791,22 @@
         },
         "Fulham": {
           "id": "fulham",
-          "matches": 17,
-          "xg_per_match": 1.524,
-          "xga_per_match": 1.726,
+          "matches": 18,
+          "xg_per_match": 1.477,
+          "xga_per_match": 1.774,
           "last_5_xg": [
-            0.93,
             2.16,
             2.35,
             0.62,
-            0.79
+            0.79,
+            0.68
           ],
           "last_5_xga": [
-            0.84,
             2.36,
             1.66,
             2.52,
-            3.12
+            3.12,
+            2.58
           ],
           "elo_start": 1493.3,
           "attack_start": 0.895,
@@ -814,64 +814,64 @@
         },
         "Hull": {
           "id": "hull",
-          "matches": 17,
-          "xg_per_match": 1.395,
-          "xga_per_match": 1.98,
+          "matches": 18,
+          "xg_per_match": 1.346,
+          "xga_per_match": 2.015,
           "last_5_xg": [
-            2.09,
             1.38,
             1.79,
             1.23,
-            1.22
+            1.22,
+            0.5
           ],
           "last_5_xga": [
-            1.47,
             2.64,
             2.1,
             2.35,
-            2.46
+            2.46,
+            2.61
           ],
           "elo_start": 1404.3
         },
         "Ipswich": {
           "id": "ipswich",
-          "matches": 17,
-          "xg_per_match": 1.294,
-          "xga_per_match": 2.104,
+          "matches": 18,
+          "xg_per_match": 1.242,
+          "xga_per_match": 2.221,
           "last_5_xg": [
-            0.94,
             0.6,
             0.94,
             1.08,
-            0.65
+            0.65,
+            0.37
           ],
           "last_5_xga": [
-            2.82,
             1.33,
             1.56,
             3.53,
-            0.73
+            0.73,
+            4.21
           ],
           "elo_start": 1404.3
         },
         "Leeds": {
           "id": "leeds",
-          "matches": 17,
-          "xg_per_match": 1.537,
-          "xga_per_match": 1.465,
+          "matches": 18,
+          "xg_per_match": 1.597,
+          "xga_per_match": 1.411,
           "last_5_xg": [
-            0.57,
             1.33,
             0.69,
             2.52,
-            1.2
+            1.2,
+            2.61
           ],
           "last_5_xga": [
-            1.37,
             0.6,
             2.19,
             0.62,
-            2.32
+            2.32,
+            0.5
           ],
           "elo_start": 1495.9,
           "attack_start": 0.959,
@@ -879,22 +879,22 @@
         },
         "Liverpool": {
           "id": "liverpool",
-          "matches": 17,
-          "xg_per_match": 2.054,
-          "xga_per_match": 1.487,
+          "matches": 18,
+          "xg_per_match": 2.147,
+          "xga_per_match": 1.543,
           "last_5_xg": [
-            2.85,
             0.78,
             2.19,
             2.61,
-            2.46
+            2.46,
+            3.73
           ],
           "last_5_xga": [
-            0.97,
             3.47,
             0.69,
             2.34,
-            1.22
+            1.22,
+            2.49
           ],
           "elo_start": 1523.8,
           "attack_start": 1.131,
@@ -902,22 +902,22 @@
         },
         "Man City": {
           "id": "man_city",
-          "matches": 17,
-          "xg_per_match": 2.011,
-          "xga_per_match": 1.402,
+          "matches": 18,
+          "xg_per_match": 1.931,
+          "xga_per_match": 1.383,
           "last_5_xg": [
-            1.37,
             2.3,
             2.31,
             2.35,
-            2.04
+            2.04,
+            0.57
           ],
           "last_5_xga": [
-            0.57,
             1.55,
             1.36,
             1.23,
-            1.68
+            1.68,
+            1.07
           ],
           "elo_start": 1614.1,
           "attack_start": 1.32,
@@ -925,22 +925,22 @@
         },
         "Man United": {
           "id": "man_united",
-          "matches": 17,
-          "xg_per_match": 2.136,
-          "xga_per_match": 1.934,
+          "matches": 18,
+          "xg_per_match": 2.101,
+          "xga_per_match": 1.84,
           "last_5_xg": [
-            1.3,
             3.55,
             2.83,
             2.2,
-            1.57
+            1.57,
+            1.5
           ],
           "last_5_xga": [
-            1.83,
             1.81,
             1.5,
             2.15,
-            1.36
+            1.36,
+            0.24
           ],
           "elo_start": 1589.3,
           "attack_start": 1.298,
@@ -948,22 +948,22 @@
         },
         "Newcastle": {
           "id": "newcastle",
-          "matches": 17,
-          "xg_per_match": 1.551,
-          "xga_per_match": 1.812,
+          "matches": 18,
+          "xg_per_match": 1.589,
+          "xga_per_match": 1.894,
           "last_5_xg": [
-            1.83,
             1.64,
             1.56,
             3.46,
-            1.68
+            1.68,
+            2.25
           ],
           "last_5_xga": [
-            1.3,
             0.98,
             0.94,
             1.42,
-            2.04
+            2.04,
+            3.28
           ],
           "elo_start": 1486.5,
           "attack_start": 1.059,
@@ -971,22 +971,22 @@
         },
         "Nott'm Forest": {
           "id": "nott'm_forest",
-          "matches": 17,
-          "xg_per_match": 1.555,
-          "xga_per_match": 1.373,
+          "matches": 18,
+          "xg_per_match": 1.651,
+          "xga_per_match": 1.422,
           "last_5_xg": [
-            1.47,
             0.98,
             1.87,
             2.07,
-            1.36
+            1.36,
+            3.28
           ],
           "last_5_xga": [
-            2.09,
             0.85,
             1.45,
             1.1,
-            1.57
+            1.57,
+            2.25
           ],
           "elo_start": 1500.8,
           "attack_start": 0.964,
@@ -994,22 +994,22 @@
         },
         "Sunderland": {
           "id": "sunderland",
-          "matches": 17,
-          "xg_per_match": 1.282,
-          "xga_per_match": 1.684,
+          "matches": 18,
+          "xg_per_match": 1.224,
+          "xga_per_match": 1.673,
           "last_5_xg": [
-            0.97,
             0.98,
             1.45,
             1.99,
-            1.79
+            1.79,
+            0.24
           ],
           "last_5_xga": [
-            2.85,
             1.64,
             1.87,
             1.42,
-            1.14
+            1.14,
+            1.5
           ],
           "elo_start": 1490.6,
           "attack_start": 0.802,
@@ -1017,22 +1017,22 @@
         },
         "Tottenham": {
           "id": "tottenham",
-          "matches": 17,
-          "xg_per_match": 1.749,
-          "xga_per_match": 1.374,
+          "matches": 18,
+          "xg_per_match": 1.719,
+          "xga_per_match": 1.397,
           "last_5_xg": [
-            0.84,
             1.51,
             2.1,
             2.34,
-            1.55
+            1.55,
+            1.22
           ],
           "last_5_xga": [
-            0.93,
             1.39,
             1.79,
             2.61,
-            1.07
+            1.07,
+            1.8
           ],
           "elo_start": 1448.2,
           "attack_start": 0.93,
@@ -1210,7 +1210,17 @@
         {"date": "2026-12-26", "home": "Newcastle", "away": "Man City", "home_goals": 1, "away_goals": 2, "home_xg": 1.68, "away_xg": 2.04, "odds": [3.9, 3.9, 1.85, 1.53, 2.5], "home_xg_real": 0.97, "away_xg_real": 2.16},
         {"date": "2026-12-27", "home": "Coventry", "away": "Chelsea", "home_goals": 1, "away_goals": 3, "home_xg": 1.43, "away_xg": 1.81, "odds": [4.5, 4.5, 1.65, 1.53, 2.5], "home_xg_real": 1.35, "away_xg_real": 1.99},
         {"date": "2026-12-27", "home": "Man United", "away": "Nott'm Forest", "home_goals": 2, "away_goals": 0, "home_xg": 1.57, "away_xg": 1.36, "odds": [1.95, 3.8, 3.6, 1.62, 2.3], "home_xg_real": 0.62, "away_xg_real": 1.07},
-        {"date": "2026-12-27", "home": "Crystal Palace", "away": "Arsenal", "home_goals": 1, "away_goals": 1, "home_xg": 0.6, "away_xg": 1.98, "odds": [7.0, 4.75, 1.44, 1.57, 2.38], "home_xg_real": 0.55, "away_xg_real": 1.33}
+        {"date": "2026-12-27", "home": "Crystal Palace", "away": "Arsenal", "home_goals": 1, "away_goals": 1, "home_xg": 0.6, "away_xg": 1.98, "odds": [7.0, 4.75, 1.44, 1.57, 2.38], "home_xg_real": 0.55, "away_xg_real": 1.33},
+        {"date": "2026-12-29", "home": "Hull", "away": "Leeds", "home_goals": 0, "away_goals": 5, "home_xg": 0.5, "away_xg": 2.61, "odds": [4.75, 3.6, 1.8, 2.1, 1.73], "home_xg_real": 0.14, "away_xg_real": 2.31},
+        {"date": "2026-12-29", "home": "Tottenham", "away": "Brighton", "home_goals": 1, "away_goals": 1, "home_xg": 1.22, "away_xg": 1.8, "odds": [3.2, 3.4, 2.25, 1.8, 2.0], "home_xg_real": 2.29, "away_xg_real": 1.39},
+        {"date": "2026-12-29", "home": "Everton", "away": "Man City", "home_goals": 0, "away_goals": 0, "home_xg": 1.07, "away_xg": 0.57, "odds": [5.0, 4.33, 1.57, 1.57, 2.38], "home_xg_real": 0.85, "away_xg_real": 0.54},
+        {"date": "2026-12-30", "home": "Coventry", "away": "Brentford", "home_goals": 1, "away_goals": 3, "home_xg": 1.76, "away_xg": 2.81, "home_red": 1, "away_red": 0, "odds": [4.2, 4.1, 1.75, 1.62, 2.3], "home_xg_real": 1.08, "away_xg_real": 2.56},
+        {"date": "2026-12-30", "home": "Crystal Palace", "away": "Bournemouth", "home_goals": 0, "away_goals": 2, "home_xg": 0.53, "away_xg": 2.36, "odds": [3.6, 3.75, 2.0, 1.67, 2.2], "home_xg_real": 0.65, "away_xg_real": 3.11},
+        {"date": "2026-12-30", "home": "Fulham", "away": "Arsenal", "home_goals": 1, "away_goals": 2, "home_xg": 0.68, "away_xg": 2.58, "odds": [6.5, 4.33, 1.5, 1.73, 2.1], "home_xg_real": 1.17, "away_xg_real": 2.88},
+        {"date": "2026-12-30", "home": "Man United", "away": "Sunderland", "home_goals": 2, "away_goals": 0, "home_xg": 1.5, "away_xg": 0.24, "odds": [1.57, 4.33, 5.5, 1.67, 2.2], "home_xg_real": 1.64, "away_xg_real": 0.33},
+        {"date": "2026-12-30", "home": "Newcastle", "away": "Nott'm Forest", "home_goals": 2, "away_goals": 2, "home_xg": 2.25, "away_xg": 3.28, "home_red": 1, "away_red": 0, "odds": [2.1, 3.5, 3.4, 1.8, 2.0], "home_xg_real": 1.49, "away_xg_real": 2.13},
+        {"date": "2026-12-30", "home": "Aston Villa", "away": "Liverpool", "home_goals": 2, "away_goals": 5, "home_xg": 2.49, "away_xg": 3.73, "home_red": 1, "away_red": 0, "odds": [2.55, 3.8, 2.5, 1.44, 2.75], "home_xg_real": 2.23, "away_xg_real": 3.39},
+        {"date": "2026-12-30", "home": "Ipswich", "away": "Chelsea", "home_goals": 0, "away_goals": 4, "home_xg": 0.37, "away_xg": 4.21, "odds": [5.25, 4.33, 1.6, 1.62, 2.3], "home_xg_real": 0.15, "away_xg_real": 1.51}
       ],
       "fixtures": [
         {"date": "2027-01-01", "time": "20:00", "home": "Leeds", "away": "Everton"},
@@ -3224,22 +3234,22 @@
         },
         "Alverca": {
           "id": "alverca",
-          "matches": 15,
-          "xg_per_match": 1.543,
-          "xga_per_match": 1.615,
+          "matches": 16,
+          "xg_per_match": 1.539,
+          "xga_per_match": 1.609,
           "last_5_xg": [
-            1.8,
             1.78,
             2.34,
             1.47,
-            1.23
+            1.23,
+            1.47
           ],
           "last_5_xga": [
-            1.43,
             2.04,
             1.62,
             1.5,
-            1.39
+            1.39,
+            1.51
           ],
           "elo_start": 1465.8,
           "attack_start": 0.818,
@@ -3270,22 +3280,22 @@
         },
         "Benfica": {
           "id": "benfica",
-          "matches": 15,
+          "matches": 16,
           "xg_per_match": 2.643,
-          "xga_per_match": 1.045,
+          "xga_per_match": 1.074,
           "last_5_xg": [
-            2.1,
             3.24,
             2.92,
             3.63,
-            3.24
+            3.24,
+            2.64
           ],
           "last_5_xga": [
-            1.0,
             0.45,
             0.99,
             1.83,
-            1.25
+            1.25,
+            1.51
           ],
           "elo_start": 1652.2,
           "attack_start": 1.486,
@@ -3293,22 +3303,22 @@
         },
         "Casa Pia": {
           "id": "casa_pia",
-          "matches": 15,
-          "xg_per_match": 1.165,
-          "xga_per_match": 1.982,
+          "matches": 16,
+          "xg_per_match": 1.216,
+          "xga_per_match": 1.936,
           "last_5_xg": [
-            1.43,
             1.39,
             1.7,
             0.86,
-            1.72
+            1.72,
+            1.98
           ],
           "last_5_xga": [
-            1.8,
             1.87,
             1.71,
             0.81,
-            1.91
+            1.91,
+            1.25
           ],
           "elo_start": 1423.3,
           "attack_start": 0.694,
@@ -3316,22 +3326,22 @@
         },
         "Estoril": {
           "id": "estoril",
-          "matches": 14,
+          "matches": 15,
           "xg_per_match": 1.517,
-          "xga_per_match": 1.942,
+          "xga_per_match": 1.911,
           "last_5_xg": [
-            0.28,
             1.43,
             0.78,
             1.58,
-            1.35
+            1.35,
+            1.51
           ],
           "last_5_xga": [
-            3.87,
             2.63,
             0.6,
             1.97,
-            2.68
+            2.68,
+            1.47
           ],
           "elo_start": 1476.6,
           "attack_start": 1.066,
@@ -3362,22 +3372,22 @@
         },
         "Famalicao": {
           "id": "famalicao",
-          "matches": 15,
-          "xg_per_match": 1.347,
-          "xga_per_match": 1.555,
+          "matches": 16,
+          "xg_per_match": 1.341,
+          "xga_per_match": 1.582,
           "last_5_xg": [
-            1.76,
             0.45,
             2.48,
             1.29,
-            1.57
+            1.57,
+            1.25
           ],
           "last_5_xga": [
-            0.91,
             3.24,
             1.3,
             0.96,
-            3.09
+            3.09,
+            1.98
           ],
           "elo_start": 1549.4,
           "attack_start": 0.997,
@@ -3590,22 +3600,22 @@
         },
         "Sp Lisbon": {
           "id": "sp_lisbon",
-          "matches": 15,
-          "xg_per_match": 2.263,
-          "xga_per_match": 1.19,
+          "matches": 16,
+          "xg_per_match": 2.216,
+          "xga_per_match": 1.281,
           "last_5_xg": [
-            1.96,
             0.95,
             2.84,
             3.51,
-            2.68
+            2.68,
+            1.51
           ],
           "last_5_xga": [
-            0.78,
             2.41,
             1.2,
             0.74,
-            1.35
+            1.35,
+            2.64
           ],
           "elo_start": 1658.9,
           "attack_start": 1.634,
@@ -3751,7 +3761,10 @@
         {"date": "2026-12-27", "home": "Santa Clara", "away": "Estrela", "home_goals": 4, "away_goals": 0, "home_xg": 2.59, "away_xg": 0.24, "odds": [1.9, 3.4, 3.9, 2.05, 1.75], "home_xg_real": 1.46, "away_xg_real": 0.13},
         {"date": "2026-12-28", "home": "Maritimo", "away": "Sp Braga", "home_goals": 0, "away_goals": 2, "home_xg": 1.52, "away_xg": 2.07, "odds": [5.0, 3.8, 1.61, 1.95, 1.85], "home_xg_real": 1.14, "away_xg_real": 2.23},
         {"date": "2026-12-28", "home": "Gil Vicente", "away": "Arouca", "home_goals": 1, "away_goals": 1, "home_xg": 1.34, "away_xg": 1.84, "odds": [2.0, 3.4, 3.6, 2.08, 1.73], "home_xg_real": 0.79, "away_xg_real": 1.52},
-        {"date": "2026-12-28", "home": "Porto", "away": "Nacional", "home_goals": 3, "away_goals": 1, "home_xg": 1.81, "away_xg": 0.85, "odds": [1.08, 11.0, 19.0, 1.33, 3.4], "home_xg_real": 0.96, "away_xg_real": 0.51}
+        {"date": "2026-12-28", "home": "Porto", "away": "Nacional", "home_goals": 3, "away_goals": 1, "home_xg": 1.81, "away_xg": 0.85, "odds": [1.08, 11.0, 19.0, 1.33, 3.4], "home_xg_real": 0.96, "away_xg_real": 0.51},
+        {"date": "2026-12-29", "home": "Casa Pia", "away": "Famalicao", "home_goals": 2, "away_goals": 2, "home_xg": 1.98, "away_xg": 1.25, "odds": [2.75, 3.3, 2.45, 2.15, 1.67], "home_xg_real": 1.22, "away_xg_real": 1.48},
+        {"date": "2026-12-29", "home": "Benfica", "away": "Sp Lisbon", "home_goals": 3, "away_goals": 1, "home_xg": 2.64, "away_xg": 1.51, "odds": [1.66, 4.0, 4.75, 1.57, 2.35], "home_xg_real": 2.77, "away_xg_real": 1.37},
+        {"date": "2026-12-30", "home": "Estoril", "away": "Alverca", "home_goals": 1, "away_goals": 1, "home_xg": 1.51, "away_xg": 1.47, "odds": [2.5, 3.3, 2.65, 1.85, 1.95], "home_xg_real": 1.45, "away_xg_real": 1.09}
       ],
       "fixtures": [
         {"date": "2027-01-10", "home": "Academico Viseu", "away": "Casa Pia"},
