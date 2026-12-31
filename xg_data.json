@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T09:41:39.821652+00:00",
+  "updated_at": "2026-12-31T10:29:01.547066+00:00",
   "season": "2026",
   "source": "football-data.co.uk",
   "leagues": {
@@ -3198,6 +3198,591 @@
         {"date": "2027-01-30", "time": "14:30", "home": "Union Berlin", "away": "Leverkusen"}
       ],
       "fixtures_source": "fixturedownload.com"
+    },
+    "Liga_Portugal": {
+      "teams": {
+        "Academico Viseu": {
+          "id": "academico_viseu",
+          "matches": 15,
+          "xg_per_match": 1.459,
+          "xga_per_match": 2.062,
+          "last_5_xg": [
+            1.7,
+            2.04,
+            1.3,
+            1.75,
+            1.21
+          ],
+          "last_5_xga": [
+            2.17,
+            1.78,
+            2.48,
+            0.98,
+            3.05
+          ],
+          "elo_start": 1422.2
+        },
+        "Alverca": {
+          "id": "alverca",
+          "matches": 15,
+          "xg_per_match": 1.543,
+          "xga_per_match": 1.615,
+          "last_5_xg": [
+            1.8,
+            1.78,
+            2.34,
+            1.47,
+            1.23
+          ],
+          "last_5_xga": [
+            1.43,
+            2.04,
+            1.62,
+            1.5,
+            1.39
+          ],
+          "elo_start": 1465.8,
+          "attack_start": 0.818,
+          "defence_start": 1.066
+        },
+        "Arouca": {
+          "id": "arouca",
+          "matches": 16,
+          "xg_per_match": 1.436,
+          "xga_per_match": 1.516,
+          "last_5_xg": [
+            1.19,
+            1.53,
+            0.98,
+            1.91,
+            1.84
+          ],
+          "last_5_xga": [
+            1.07,
+            2.39,
+            1.75,
+            1.72,
+            1.34
+          ],
+          "elo_start": 1486.5,
+          "attack_start": 0.913,
+          "defence_start": 1.166
+        },
+        "Benfica": {
+          "id": "benfica",
+          "matches": 15,
+          "xg_per_match": 2.643,
+          "xga_per_match": 1.045,
+          "last_5_xg": [
+            2.1,
+            3.24,
+            2.92,
+            3.63,
+            3.24
+          ],
+          "last_5_xga": [
+            1.0,
+            0.45,
+            0.99,
+            1.83,
+            1.25
+          ],
+          "elo_start": 1652.2,
+          "attack_start": 1.486,
+          "defence_start": 0.684
+        },
+        "Casa Pia": {
+          "id": "casa_pia",
+          "matches": 15,
+          "xg_per_match": 1.165,
+          "xga_per_match": 1.982,
+          "last_5_xg": [
+            1.43,
+            1.39,
+            1.7,
+            0.86,
+            1.72
+          ],
+          "last_5_xga": [
+            1.8,
+            1.87,
+            1.71,
+            0.81,
+            1.91
+          ],
+          "elo_start": 1423.3,
+          "attack_start": 0.694,
+          "defence_start": 1.191
+        },
+        "Estoril": {
+          "id": "estoril",
+          "matches": 14,
+          "xg_per_match": 1.517,
+          "xga_per_match": 1.942,
+          "last_5_xg": [
+            0.28,
+            1.43,
+            0.78,
+            1.58,
+            1.35
+          ],
+          "last_5_xga": [
+            3.87,
+            2.63,
+            0.6,
+            1.97,
+            2.68
+          ],
+          "elo_start": 1476.6,
+          "attack_start": 1.066,
+          "defence_start": 1.096
+        },
+        "Estrela": {
+          "id": "estrela",
+          "matches": 16,
+          "xg_per_match": 1.376,
+          "xga_per_match": 1.861,
+          "last_5_xg": [
+            0.81,
+            0.89,
+            1.29,
+            1.64,
+            0.24
+          ],
+          "last_5_xga": [
+            2.09,
+            1.68,
+            2.72,
+            1.72,
+            2.59
+          ],
+          "elo_start": 1433.3,
+          "attack_start": 0.85,
+          "defence_start": 1.118
+        },
+        "Famalicao": {
+          "id": "famalicao",
+          "matches": 15,
+          "xg_per_match": 1.347,
+          "xga_per_match": 1.555,
+          "last_5_xg": [
+            1.76,
+            0.45,
+            2.48,
+            1.29,
+            1.57
+          ],
+          "last_5_xga": [
+            0.91,
+            3.24,
+            1.3,
+            0.96,
+            3.09
+          ],
+          "elo_start": 1549.4,
+          "attack_start": 0.997,
+          "defence_start": 0.778
+        },
+        "Gil Vicente": {
+          "id": "gil_vicente",
+          "matches": 16,
+          "xg_per_match": 1.433,
+          "xga_per_match": 1.301,
+          "last_5_xg": [
+            2.63,
+            1.68,
+            0.74,
+            1.39,
+            1.34
+          ],
+          "last_5_xga": [
+            1.43,
+            0.89,
+            3.51,
+            1.23,
+            1.84
+          ],
+          "elo_start": 1501.2,
+          "attack_start": 1.087,
+          "defence_start": 0.883
+        },
+        "Guimaraes": {
+          "id": "guimaraes",
+          "matches": 15,
+          "xg_per_match": 1.669,
+          "xga_per_match": 1.158,
+          "last_5_xg": [
+            2.05,
+            2.09,
+            0.6,
+            1.5,
+            1.5
+          ],
+          "last_5_xga": [
+            1.62,
+            0.81,
+            0.78,
+            1.47,
+            1.8
+          ],
+          "elo_start": 1458.6,
+          "attack_start": 0.958,
+          "defence_start": 1.037
+        },
+        "Maritimo": {
+          "id": "maritimo",
+          "matches": 15,
+          "xg_per_match": 1.359,
+          "xga_per_match": 2.024,
+          "last_5_xg": [
+            1.55,
+            1.2,
+            1.63,
+            1.72,
+            1.52
+          ],
+          "last_5_xga": [
+            1.46,
+            2.84,
+            1.21,
+            1.64,
+            2.07
+          ],
+          "elo_start": 1422.2
+        },
+        "Moreirense": {
+          "id": "moreirense",
+          "matches": 15,
+          "xg_per_match": 1.183,
+          "xga_per_match": 1.833,
+          "last_5_xg": [
+            0.78,
+            1.27,
+            1.62,
+            0.96,
+            1.39
+          ],
+          "last_5_xga": [
+            1.96,
+            1.33,
+            2.34,
+            1.29,
+            1.54
+          ],
+          "elo_start": 1462.3,
+          "attack_start": 0.767,
+          "defence_start": 1.031
+        },
+        "Nacional": {
+          "id": "nacional",
+          "matches": 16,
+          "xg_per_match": 1.226,
+          "xga_per_match": 1.938,
+          "last_5_xg": [
+            1.46,
+            0.99,
+            0.81,
+            1.54,
+            0.85
+          ],
+          "last_5_xga": [
+            1.55,
+            2.92,
+            0.86,
+            1.39,
+            1.81
+          ],
+          "elo_start": 1457.1,
+          "attack_start": 0.941,
+          "defence_start": 1.091
+        },
+        "Porto": {
+          "id": "porto",
+          "matches": 16,
+          "xg_per_match": 2.384,
+          "xga_per_match": 1.11,
+          "last_5_xg": [
+            2.41,
+            1.78,
+            2.72,
+            3.09,
+            1.81
+          ],
+          "last_5_xga": [
+            0.95,
+            1.45,
+            1.29,
+            1.57,
+            0.85
+          ],
+          "elo_start": 1650.6,
+          "attack_start": 1.296,
+          "defence_start": 0.577
+        },
+        "Rio Ave": {
+          "id": "rio_ave",
+          "matches": 15,
+          "xg_per_match": 1.153,
+          "xga_per_match": 2.031,
+          "last_5_xg": [
+            0.79,
+            1.07,
+            1.71,
+            1.21,
+            1.25
+          ],
+          "last_5_xga": [
+            1.09,
+            1.19,
+            1.7,
+            1.63,
+            3.24
+          ],
+          "elo_start": 1444.6,
+          "attack_start": 0.83,
+          "defence_start": 1.259
+        },
+        "Santa Clara": {
+          "id": "santa_clara",
+          "matches": 16,
+          "xg_per_match": 1.581,
+          "xga_per_match": 1.181,
+          "last_5_xg": [
+            1.33,
+            1.45,
+            1.97,
+            1.8,
+            2.59
+          ],
+          "last_5_xga": [
+            1.27,
+            1.78,
+            1.58,
+            1.5,
+            0.24
+          ],
+          "elo_start": 1468.8,
+          "attack_start": 0.813,
+          "defence_start": 0.822
+        },
+        "Sp Braga": {
+          "id": "sp_braga",
+          "matches": 16,
+          "xg_per_match": 1.79,
+          "xga_per_match": 1.281,
+          "last_5_xg": [
+            1.87,
+            2.39,
+            1.83,
+            3.05,
+            2.07
+          ],
+          "last_5_xga": [
+            1.39,
+            1.53,
+            3.63,
+            1.21,
+            1.52
+          ],
+          "elo_start": 1566.5,
+          "attack_start": 1.181,
+          "defence_start": 0.761
+        },
+        "Sp Lisbon": {
+          "id": "sp_lisbon",
+          "matches": 15,
+          "xg_per_match": 2.263,
+          "xga_per_match": 1.19,
+          "last_5_xg": [
+            1.96,
+            0.95,
+            2.84,
+            3.51,
+            2.68
+          ],
+          "last_5_xga": [
+            0.78,
+            2.41,
+            1.2,
+            0.74,
+            1.35
+          ],
+          "elo_start": 1658.9,
+          "attack_start": 1.634,
+          "defence_start": 0.678
+        }
+      },
+      "players": [],
+      "matches": [
+        {"date": "2026-08-07", "home": "Estoril", "away": "Famalicao", "home_goals": 1, "away_goals": 1, "home_xg": 1.34, "away_xg": 1.02, "odds": [2.75, 3.3, 2.4, 1.93, 1.93], "home_xg_real": 1.22, "away_xg_real": 1.47},
+        {"date": "2026-08-08", "home": "Maritimo", "away": "Casa Pia", "home_goals": 1, "away_goals": 0, "home_xg": 1.63, "away_xg": 1.2, "odds": [2.32, 3.5, 2.75, 2.0, 1.8], "home_xg_real": 1.28, "away_xg_real": 0.65},
+        {"date": "2026-08-08", "home": "Guimaraes", "away": "Arouca", "home_goals": 0, "away_goals": 1, "home_xg": 1.59, "away_xg": 0.73, "home_red": 0, "away_red": 1, "odds": [1.86, 3.4, 4.0, 1.95, 1.9], "home_xg_real": 2.22, "away_xg_real": 0.49},
+        {"date": "2026-08-08", "home": "Estrela", "away": "Sp Lisbon", "home_goals": 2, "away_goals": 2, "home_xg": 1.5, "away_xg": 2.58, "odds": [12.0, 5.75, 1.22, 1.53, 2.4], "home_xg_real": 1.01, "away_xg_real": 2.62},
+        {"date": "2026-08-09", "home": "Porto", "away": "Alverca", "home_goals": 2, "away_goals": 0, "home_xg": 1.54, "away_xg": 1.65, "odds": [1.15, 6.5, 15.0, 1.57, 2.35], "home_xg_real": 2.59, "away_xg_real": 1.66},
+        {"date": "2026-08-09", "home": "Benfica", "away": "Academico Viseu", "home_goals": 2, "away_goals": 2, "home_xg": 3.73, "away_xg": 1.46, "odds": [1.1, 9.0, 21.0, 1.44, 2.7], "home_xg_real": 3.12, "away_xg_real": 1.18},
+        {"date": "2026-08-09", "home": "Gil Vicente", "away": "Rio Ave", "home_goals": 1, "away_goals": 0, "home_xg": 1.72, "away_xg": 0.66, "home_red": 0, "away_red": 1, "odds": [1.91, 3.5, 3.8, 1.98, 1.88], "home_xg_real": 1.53, "away_xg_real": 0.3},
+        {"date": "2026-08-09", "home": "Moreirense", "away": "Sp Braga", "home_goals": 2, "away_goals": 2, "home_xg": 1.21, "away_xg": 1.66, "odds": [5.0, 3.6, 1.66, 2.0, 1.85], "home_xg_real": 0.2, "away_xg_real": 1.5},
+        {"date": "2026-08-10", "home": "Santa Clara", "away": "Nacional", "home_goals": 2, "away_goals": 2, "home_xg": 2.53, "away_xg": 1.54, "odds": [1.86, 3.25, 4.2, 2.15, 1.67], "home_xg_real": 1.44, "away_xg_real": 1.24},
+        {"date": "2026-08-14", "home": "Sp Lisbon", "away": "Guimaraes", "home_goals": 3, "away_goals": 2, "home_xg": 1.28, "away_xg": 1.41, "odds": [1.3, 5.25, 8.0, 1.57, 2.35], "home_xg_real": 1.12, "away_xg_real": 1.13},
+        {"date": "2026-08-15", "home": "Alverca", "away": "Estrela", "home_goals": 2, "away_goals": 2, "home_xg": 1.7, "away_xg": 2.17, "home_red": 1, "away_red": 0, "odds": [2.1, 3.3, 3.4, 2.15, 1.67], "home_xg_real": 1.75, "away_xg_real": 1.29},
+        {"date": "2026-08-15", "home": "Academico Viseu", "away": "Santa Clara", "home_goals": 0, "away_goals": 1, "home_xg": 0.61, "away_xg": 0.89, "odds": [2.82, 3.2, 2.45, 2.2, 1.65], "home_xg_real": 0.69, "away_xg_real": 1.26},
+        {"date": "2026-08-15", "home": "Rio Ave", "away": "Porto", "home_goals": 0, "away_goals": 2, "home_xg": 0.73, "away_xg": 2.12, "odds": [7.5, 4.5, 1.39, 1.83, 2.03], "home_xg_real": 0.57, "away_xg_real": 1.98},
+        {"date": "2026-08-16", "home": "Nacional", "away": "Estoril", "home_goals": 2, "away_goals": 0, "home_xg": 1.73, "away_xg": 1.41, "home_red": 0, "away_red": 1, "odds": [2.65, 3.3, 2.55, 1.93, 1.93], "home_xg_real": 2.08, "away_xg_real": 0.82},
+        {"date": "2026-08-16", "home": "Arouca", "away": "Moreirense", "home_goals": 4, "away_goals": 0, "home_xg": 2.42, "away_xg": 0.41, "odds": [2.01, 3.3, 3.7, 2.1, 1.7], "home_xg_real": 2.14, "away_xg_real": 0.49},
+        {"date": "2026-08-16", "home": "Famalicao", "away": "Maritimo", "home_goals": 1, "away_goals": 2, "home_xg": 1.55, "away_xg": 1.5, "odds": [1.76, 3.6, 4.5, 2.05, 1.75], "home_xg_real": 0.59, "away_xg_real": 1.61},
+        {"date": "2026-08-17", "home": "Casa Pia", "away": "Benfica", "home_goals": 0, "away_goals": 7, "home_xg": 0.12, "away_xg": 3.53, "home_red": 1, "away_red": 0, "odds": [13.0, 6.0, 1.19, 1.57, 2.35], "home_xg_real": 0.12, "away_xg_real": 3.04},
+        {"date": "2026-08-22", "home": "Maritimo", "away": "Academico Viseu", "home_goals": 2, "away_goals": 2, "home_xg": 1.58, "away_xg": 2.29, "odds": [1.96, 3.25, 3.9, 2.15, 1.67], "home_xg_real": 1.28, "away_xg_real": 1.84},
+        {"date": "2026-08-22", "home": "Estoril", "away": "Rio Ave", "home_goals": 0, "away_goals": 2, "home_xg": 1.98, "away_xg": 1.05, "odds": [1.86, 3.5, 4.0, 1.8, 2.0], "home_xg_real": 1.16, "away_xg_real": 0.71},
+        {"date": "2026-08-22", "home": "Sp Lisbon", "away": "Alverca", "home_goals": 3, "away_goals": 1, "home_xg": 2.52, "away_xg": 1.18, "odds": [1.19, 6.0, 12.0, 1.48, 2.6], "home_xg_real": 2.12, "away_xg_real": 0.41},
+        {"date": "2026-08-23", "home": "Guimaraes", "away": "Nacional", "home_goals": 1, "away_goals": 0, "home_xg": 2.12, "away_xg": 0.28, "odds": [1.66, 3.6, 5.0, 1.95, 1.9], "home_xg_real": 3.14, "away_xg_real": 0.42},
+        {"date": "2026-08-23", "home": "Santa Clara", "away": "Famalicao", "home_goals": 1, "away_goals": 0, "home_xg": 1.05, "away_xg": 0.99, "odds": [2.65, 2.85, 2.82, 2.5, 1.5], "home_xg_real": 1.36, "away_xg_real": 1.05},
+        {"date": "2026-08-23", "home": "Porto", "away": "Arouca", "home_goals": 2, "away_goals": 0, "home_xg": 3.32, "away_xg": 0.37, "odds": [1.22, 5.5, 12.0, 1.62, 2.25], "home_xg_real": 2.99, "away_xg_real": 0.54},
+        {"date": "2026-08-24", "home": "Gil Vicente", "away": "Casa Pia", "home_goals": 2, "away_goals": 0, "home_xg": 1.46, "away_xg": 0.94, "odds": [1.66, 3.5, 5.25, 2.3, 1.6], "home_xg_real": 1.74, "away_xg_real": 0.76},
+        {"date": "2026-08-28", "home": "Rio Ave", "away": "Sp Lisbon", "home_goals": 0, "away_goals": 4, "home_xg": 0.24, "away_xg": 2.63, "odds": [8.5, 5.5, 1.27, 1.6, 2.3], "home_xg_real": 0.47, "away_xg_real": 1.66},
+        {"date": "2026-08-29", "home": "Alverca", "away": "Santa Clara", "home_goals": 1, "away_goals": 1, "home_xg": 0.56, "away_xg": 1.38, "odds": [2.57, 3.1, 2.65, 2.35, 1.57], "home_xg_real": 0.41, "away_xg_real": 1.41},
+        {"date": "2026-08-29", "home": "Arouca", "away": "Maritimo", "home_goals": 2, "away_goals": 1, "home_xg": 2.45, "away_xg": 1.47, "odds": [2.1, 3.25, 3.4, 2.08, 1.73], "home_xg_real": 1.66, "away_xg_real": 0.67},
+        {"date": "2026-08-29", "home": "Academico Viseu", "away": "Porto", "home_goals": 0, "away_goals": 3, "home_xg": 0.57, "away_xg": 1.49, "odds": [9.0, 4.75, 1.3, 1.7, 2.1], "home_xg_real": 0.8, "away_xg_real": 1.47},
+        {"date": "2026-08-30", "home": "Nacional", "away": "Estrela", "home_goals": 2, "away_goals": 3, "home_xg": 1.75, "away_xg": 1.85, "odds": [2.3, 3.3, 3.1, 2.0, 1.85], "home_xg_real": 0.84, "away_xg_real": 2.1},
+        {"date": "2026-08-30", "home": "Casa Pia", "away": "Moreirense", "home_goals": 0, "away_goals": 1, "home_xg": 0.98, "away_xg": 1.44, "odds": [2.35, 3.1, 3.1, 2.4, 1.53], "home_xg_real": 0.78, "away_xg_real": 0.28},
+        {"date": "2026-08-30", "home": "Famalicao", "away": "Gil Vicente", "home_goals": 0, "away_goals": 0, "home_xg": 0.49, "away_xg": 0.49, "odds": [2.15, 3.25, 3.3, 2.25, 1.62], "home_xg_real": 0.23, "away_xg_real": 0.27},
+        {"date": "2026-08-31", "home": "Benfica", "away": "Estoril", "home_goals": 2, "away_goals": 1, "home_xg": 2.98, "away_xg": 0.73, "odds": [1.15, 7.5, 12.0, 1.4, 2.88], "home_xg_real": 2.03, "away_xg_real": 0.36},
+        {"date": "2026-08-31", "home": "Sp Braga", "away": "Guimaraes", "home_goals": 1, "away_goals": 0, "home_xg": 1.35, "away_xg": 0.74, "odds": [1.68, 3.6, 5.0, 1.98, 1.88], "home_xg_real": 0.83, "away_xg_real": 0.23},
+        {"date": "2026-09-04", "home": "Porto", "away": "Moreirense", "home_goals": 2, "away_goals": 1, "home_xg": 3.11, "away_xg": 0.85, "home_red": 0, "away_red": 1, "odds": [1.11, 7.0, 21.0, 1.6, 2.3], "home_xg_real": 2.9, "away_xg_real": 0.85},
+        {"date": "2026-09-05", "home": "Estrela", "away": "Famalicao", "home_goals": 2, "away_goals": 2, "home_xg": 1.7, "away_xg": 1.7, "odds": [3.0, 3.2, 2.35, 2.15, 1.67], "home_xg_real": 0.94, "away_xg_real": 1.81},
+        {"date": "2026-09-05", "home": "Alverca", "away": "Sp Braga", "home_goals": 1, "away_goals": 2, "home_xg": 0.81, "away_xg": 2.2, "odds": [4.75, 3.5, 1.71, 2.08, 1.73], "home_xg_real": 1.08, "away_xg_real": 2.26},
+        {"date": "2026-09-05", "home": "Maritimo", "away": "Benfica", "home_goals": 0, "away_goals": 3, "home_xg": 0.45, "away_xg": 2.15, "odds": [12.0, 5.5, 1.22, 1.53, 2.4], "home_xg_real": 0.13, "away_xg_real": 1.31},
+        {"date": "2026-09-05", "home": "Sp Lisbon", "away": "Nacional", "home_goals": 2, "away_goals": 0, "home_xg": 2.74, "away_xg": 0.54, "odds": [1.17, 6.5, 13.0, 1.44, 2.7], "home_xg_real": 3.0, "away_xg_real": 0.08},
+        {"date": "2026-09-06", "home": "Santa Clara", "away": "Rio Ave", "home_goals": 4, "away_goals": 0, "home_xg": 2.5, "away_xg": 0.83, "odds": [1.76, 3.4, 4.75, 2.2, 1.65], "home_xg_real": 1.8, "away_xg_real": 0.32},
+        {"date": "2026-09-06", "home": "Guimaraes", "away": "Casa Pia", "home_goals": 0, "away_goals": 0, "home_xg": 2.84, "away_xg": 0.91, "odds": [1.46, 3.8, 6.5, 2.0, 1.8], "home_xg_real": 2.48, "away_xg_real": 0.21},
+        {"date": "2026-09-06", "home": "Gil Vicente", "away": "Academico Viseu", "home_goals": 0, "away_goals": 1, "home_xg": 2.79, "away_xg": 0.6, "odds": [1.86, 3.3, 4.2, 2.08, 1.73], "home_xg_real": 1.88, "away_xg_real": 0.33},
+        {"date": "2026-09-07", "home": "Estoril", "away": "Arouca", "home_goals": 0, "away_goals": 0, "home_xg": 2.4, "away_xg": 0.9, "odds": [2.25, 3.4, 3.0, 1.85, 1.95], "home_xg_real": 0.87, "away_xg_real": 1.08},
+        {"date": "2026-09-09", "home": "Moreirense", "away": "Benfica", "home_goals": 0, "away_goals": 4, "home_xg": 0.53, "away_xg": 3.33, "odds": [12.0, 8.0, 1.13, 1.48, 2.6], "home_xg_real": 0.38, "away_xg_real": 2.99},
+        {"date": "2026-09-10", "home": "Estrela", "away": "Sp Braga", "home_goals": 2, "away_goals": 1, "home_xg": 1.71, "away_xg": 1.35, "odds": [4.75, 3.6, 1.71, 2.0, 1.8], "home_xg_real": 0.57, "away_xg_real": 0.61},
+        {"date": "2026-09-12", "home": "Nacional", "away": "Alverca", "home_goals": 1, "away_goals": 3, "home_xg": 1.3, "away_xg": 2.32, "odds": [2.57, 3.4, 2.65, 2.05, 1.75], "home_xg_real": 2.2, "away_xg_real": 1.16},
+        {"date": "2026-09-12", "home": "Casa Pia", "away": "Porto", "home_goals": 1, "away_goals": 4, "home_xg": 1.8, "away_xg": 2.12, "odds": [10.0, 6.0, 1.22, 1.75, 2.05], "home_xg_real": 1.59, "away_xg_real": 2.6},
+        {"date": "2026-09-12", "home": "Academico Viseu", "away": "Guimaraes", "home_goals": 2, "away_goals": 1, "home_xg": 1.58, "away_xg": 2.5, "home_red": 0, "away_red": 1, "odds": [3.7, 3.4, 2.01, 2.1, 1.7], "home_xg_real": 1.83, "away_xg_real": 2.1},
+        {"date": "2026-09-13", "home": "Arouca", "away": "Santa Clara", "home_goals": 1, "away_goals": 2, "home_xg": 1.39, "away_xg": 1.83, "home_red": 0, "away_red": 1, "odds": [2.57, 3.2, 2.7, 2.25, 1.62], "home_xg_real": 0.72, "away_xg_real": 1.16},
+        {"date": "2026-09-13", "home": "Benfica", "away": "Gil Vicente", "home_goals": 3, "away_goals": 1, "home_xg": 2.18, "away_xg": 0.73, "odds": [1.11, 7.5, 21.0, 1.48, 2.6], "home_xg_real": 2.91, "away_xg_real": 1.1},
+        {"date": "2026-09-13", "home": "Famalicao", "away": "Sp Lisbon", "home_goals": 1, "away_goals": 1, "home_xg": 0.77, "away_xg": 1.84, "home_red": 1, "away_red": 0, "odds": [6.0, 4.1, 1.51, 1.75, 2.05], "home_xg_real": 0.35, "away_xg_real": 2.28},
+        {"date": "2026-09-14", "home": "Rio Ave", "away": "Estrela", "home_goals": 3, "away_goals": 3, "home_xg": 2.15, "away_xg": 2.51, "odds": [2.75, 3.25, 2.45, 2.05, 1.75], "home_xg_real": 1.24, "away_xg_real": 1.87},
+        {"date": "2026-09-14", "home": "Moreirense", "away": "Maritimo", "home_goals": 3, "away_goals": 1, "home_xg": 1.94, "away_xg": 0.93, "odds": [2.4, 3.2, 2.85, 2.25, 1.62], "home_xg_real": 1.99, "away_xg_real": 0.76},
+        {"date": "2026-09-14", "home": "Sp Braga", "away": "Estoril", "home_goals": 1, "away_goals": 0, "home_xg": 2.42, "away_xg": 0.69, "home_red": 0, "away_red": 1, "odds": [1.46, 4.1, 6.5, 1.7, 2.1], "home_xg_real": 1.79, "away_xg_real": 0.75},
+        {"date": "2026-09-19", "home": "Gil Vicente", "away": "Maritimo", "home_goals": 1, "away_goals": 1, "home_xg": 1.75, "away_xg": 1.18, "odds": [1.86, 3.4, 4.0, 2.25, 1.62], "home_xg_real": 1.2, "away_xg_real": 0.86},
+        {"date": "2026-09-19", "home": "Nacional", "away": "Famalicao", "home_goals": 0, "away_goals": 4, "home_xg": 1.11, "away_xg": 2.55, "home_red": 1, "away_red": 0, "odds": [3.6, 3.4, 2.01, 2.1, 1.7], "home_xg_real": 1.23, "away_xg_real": 1.45},
+        {"date": "2026-09-19", "home": "Alverca", "away": "Rio Ave", "home_goals": 1, "away_goals": 0, "home_xg": 2.33, "away_xg": 0.87, "odds": [1.86, 3.5, 4.0, 2.0, 1.8], "home_xg_real": 3.3, "away_xg_real": 0.29},
+        {"date": "2026-09-19", "home": "Sp Lisbon", "away": "Arouca", "home_goals": 2, "away_goals": 2, "home_xg": 1.33, "away_xg": 1.95, "home_red": 1, "away_red": 0, "odds": [1.19, 7.0, 11.0, 1.44, 2.7], "home_xg_real": 1.28, "away_xg_real": 2.08},
+        {"date": "2026-09-20", "home": "Estrela", "away": "Academico Viseu", "home_goals": 0, "away_goals": 2, "home_xg": 1.06, "away_xg": 1.46, "odds": [2.1, 3.3, 3.4, 2.08, 1.73], "home_xg_real": 0.84, "away_xg_real": 2.54},
+        {"date": "2026-09-20", "home": "Guimaraes", "away": "Moreirense", "home_goals": 1, "away_goals": 1, "home_xg": 1.84, "away_xg": 1.06, "odds": [1.49, 3.75, 7.0, 1.98, 1.88], "home_xg_real": 1.07, "away_xg_real": 0.52},
+        {"date": "2026-09-20", "home": "Estoril", "away": "Casa Pia", "home_goals": 1, "away_goals": 2, "home_xg": 1.97, "away_xg": 1.37, "odds": [1.71, 3.6, 4.75, 1.98, 1.88], "home_xg_real": 0.95, "away_xg_real": 2.17},
+        {"date": "2026-09-20", "home": "Santa Clara", "away": "Sp Braga", "home_goals": 0, "away_goals": 0, "home_xg": 0.61, "away_xg": 0.53, "odds": [3.5, 3.3, 2.05, 2.4, 1.53], "home_xg_real": 1.04, "away_xg_real": 0.5},
+        {"date": "2026-09-20", "home": "Porto", "away": "Benfica", "home_goals": 3, "away_goals": 1, "home_xg": 2.72, "away_xg": 1.26, "home_red": 0, "away_red": 1, "odds": [2.65, 3.3, 2.5, 1.88, 1.98], "home_xg_real": 1.3, "away_xg_real": 0.84},
+        {"date": "2026-10-09", "home": "Moreirense", "away": "Gil Vicente", "home_goals": 0, "away_goals": 1, "home_xg": 0.9, "away_xg": 1.3, "odds": [3.25, 3.1, 2.25, 2.4, 1.53], "home_xg_real": 1.09, "away_xg_real": 1.49},
+        {"date": "2026-10-09", "home": "Sp Braga", "away": "Sp Lisbon", "home_goals": 1, "away_goals": 3, "home_xg": 1.59, "away_xg": 1.44, "odds": [3.1, 3.2, 2.25, 2.08, 1.73], "home_xg_real": 1.5, "away_xg_real": 0.95},
+        {"date": "2026-10-10", "home": "Maritimo", "away": "Porto", "home_goals": 1, "away_goals": 2, "home_xg": 1.27, "away_xg": 2.95, "odds": [8.5, 5.0, 1.3, 1.9, 1.95], "home_xg_real": 0.19, "away_xg_real": 2.13},
+        {"date": "2026-10-10", "home": "Academico Viseu", "away": "Estoril", "home_goals": 2, "away_goals": 1, "home_xg": 2.16, "away_xg": 2.64, "odds": [2.25, 3.4, 3.0, 1.93, 1.93], "home_xg_real": 0.73, "away_xg_real": 1.36},
+        {"date": "2026-10-10", "home": "Casa Pia", "away": "Santa Clara", "home_goals": 0, "away_goals": 1, "home_xg": 0.62, "away_xg": 1.13, "home_red": 1, "away_red": 0, "odds": [4.5, 3.25, 1.81, 2.3, 1.6], "home_xg_real": 0.43, "away_xg_real": 0.61},
+        {"date": "2026-10-11", "home": "Rio Ave", "away": "Nacional", "home_goals": 3, "away_goals": 2, "home_xg": 2.36, "away_xg": 1.83, "home_red": 1, "away_red": 0, "odds": [2.2, 3.2, 3.2, 2.1, 1.7], "home_xg_real": 1.66, "away_xg_real": 1.21},
+        {"date": "2026-10-11", "home": "Benfica", "away": "Guimaraes", "home_goals": 2, "away_goals": 0, "home_xg": 2.27, "away_xg": 0.32, "odds": [1.19, 6.0, 12.0, 1.48, 2.6], "home_xg_real": 2.76, "away_xg_real": 0.43},
+        {"date": "2026-10-11", "home": "Arouca", "away": "Estrela", "home_goals": 1, "away_goals": 0, "home_xg": 1.06, "away_xg": 0.86, "odds": [2.05, 3.3, 3.5, 1.9, 1.95], "home_xg_real": 0.74, "away_xg_real": 1.45},
+        {"date": "2026-10-12", "home": "Famalicao", "away": "Alverca", "home_goals": 1, "away_goals": 4, "home_xg": 1.09, "away_xg": 2.21, "odds": [1.79, 3.3, 4.75, 2.08, 1.73], "home_xg_real": 0.36, "away_xg_real": 2.89},
+        {"date": "2026-10-19", "home": "Sp Braga", "away": "Gil Vicente", "home_goals": 1, "away_goals": 2, "home_xg": 2.13, "away_xg": 1.54, "odds": [1.56, 3.7, 5.75, 2.05, 1.75], "home_xg_real": 1.35, "away_xg_real": 1.52},
+        {"date": "2026-10-23", "home": "Guimaraes", "away": "Maritimo", "home_goals": 5, "away_goals": 0, "home_xg": 3.07, "away_xg": 0.82, "odds": [1.51, 3.9, 6.0, 1.88, 1.98], "home_xg_real": 1.78, "away_xg_real": 0.52},
+        {"date": "2026-10-24", "home": "Estrela", "away": "Casa Pia", "home_goals": 0, "away_goals": 2, "home_xg": 1.98, "away_xg": 1.54, "odds": [1.76, 3.4, 4.75, 1.95, 1.9], "home_xg_real": 1.69, "away_xg_real": 0.79},
+        {"date": "2026-10-24", "home": "Alverca", "away": "Arouca", "home_goals": 0, "away_goals": 1, "home_xg": 0.61, "away_xg": 1.67, "home_red": 2, "away_red": 0, "odds": [2.05, 3.3, 3.5, 1.85, 1.95], "home_xg_real": 0.39, "away_xg_real": 2.04},
+        {"date": "2026-10-24", "home": "Gil Vicente", "away": "Porto", "home_goals": 0, "away_goals": 1, "home_xg": 0.82, "away_xg": 1.47, "home_red": 1, "away_red": 0, "odds": [7.0, 4.2, 1.42, 1.85, 1.95], "home_xg_real": 0.35, "away_xg_real": 1.08},
+        {"date": "2026-10-25", "home": "Estoril", "away": "Moreirense", "home_goals": 1, "away_goals": 3, "home_xg": 2.66, "away_xg": 1.81, "odds": [1.91, 3.6, 3.7, 1.98, 1.88], "home_xg_real": 2.01, "away_xg_real": 1.33},
+        {"date": "2026-10-25", "home": "Nacional", "away": "Sp Braga", "home_goals": 1, "away_goals": 0, "home_xg": 1.31, "away_xg": 1.22, "odds": [6.0, 3.9, 1.51, 1.9, 1.9], "home_xg_real": 0.48, "away_xg_real": 1.67},
+        {"date": "2026-10-25", "home": "Rio Ave", "away": "Famalicao", "home_goals": 0, "away_goals": 4, "home_xg": 0.7, "away_xg": 2.13, "odds": [3.8, 3.2, 2.01, 2.08, 1.73], "home_xg_real": 0.58, "away_xg_real": 1.65},
+        {"date": "2026-10-25", "home": "Sp Lisbon", "away": "Academico Viseu", "home_goals": 1, "away_goals": 2, "home_xg": 2.11, "away_xg": 1.29, "odds": [1.22, 5.75, 11.0, 1.48, 2.6], "home_xg_real": 2.22, "away_xg_real": 0.77},
+        {"date": "2026-10-26", "home": "Santa Clara", "away": "Benfica", "home_goals": 1, "away_goals": 2, "home_xg": 1.93, "away_xg": 1.57, "home_red": 0, "away_red": 1, "odds": [9.0, 4.33, 1.35, 1.85, 1.95], "home_xg_real": 1.56, "away_xg_real": 1.81},
+        {"date": "2026-10-30", "home": "Casa Pia", "away": "Sp Lisbon", "home_goals": 0, "away_goals": 2, "home_xg": 0.9, "away_xg": 3.53, "odds": [9.5, 5.5, 1.27, 1.6, 2.3], "home_xg_real": 0.31, "away_xg_real": 2.65},
+        {"date": "2026-10-31", "home": "Moreirense", "away": "Estrela", "home_goals": 2, "away_goals": 1, "home_xg": 1.58, "away_xg": 0.8, "odds": [2.75, 3.3, 2.45, 1.95, 1.85], "home_xg_real": 0.44, "away_xg_real": 0.68},
+        {"date": "2026-10-31", "home": "Porto", "away": "Estoril", "home_goals": 4, "away_goals": 0, "home_xg": 3.87, "away_xg": 0.28, "odds": [1.17, 6.5, 13.0, 1.67, 2.15], "home_xg_real": 3.1, "away_xg_real": 0.63},
+        {"date": "2026-11-01", "home": "Arouca", "away": "Nacional", "home_goals": 1, "away_goals": 0, "home_xg": 1.68, "away_xg": 0.41, "odds": [1.79, 3.7, 4.1, 1.85, 1.95], "home_xg_real": 0.7, "away_xg_real": 0.32},
+        {"date": "2026-11-01", "home": "Academico Viseu", "away": "Rio Ave", "home_goals": 2, "away_goals": 1, "home_xg": 1.87, "away_xg": 1.68, "home_red": 0, "away_red": 1, "odds": [1.81, 3.6, 4.0, 1.9, 1.95], "home_xg_real": 0.86, "away_xg_real": 1.08},
+        {"date": "2026-11-01", "home": "Maritimo", "away": "Santa Clara", "home_goals": 0, "away_goals": 2, "home_xg": 1.94, "away_xg": 1.79, "odds": [3.25, 3.2, 2.2, 2.4, 1.53], "home_xg_real": 2.06, "away_xg_real": 0.82},
+        {"date": "2026-11-01", "home": "Sp Braga", "away": "Famalicao", "home_goals": 3, "away_goals": 0, "home_xg": 1.89, "away_xg": 0.37, "home_red": 0, "away_red": 1, "odds": [1.76, 3.5, 4.5, 2.25, 1.62], "home_xg_real": 1.15, "away_xg_real": 0.17},
+        {"date": "2026-11-02", "home": "Benfica", "away": "Alverca", "home_goals": 1, "away_goals": 0, "home_xg": 1.51, "away_xg": 1.16, "odds": [1.13, 8.0, 13.0, 1.4, 2.88], "home_xg_real": 1.6, "away_xg_real": 0.56},
+        {"date": "2026-11-02", "home": "Gil Vicente", "away": "Guimaraes", "home_goals": 0, "away_goals": 0, "home_xg": 0.61, "away_xg": 0.86, "odds": [2.85, 3.25, 2.4, 2.2, 1.65], "home_xg_real": 0.65, "away_xg_real": 0.42},
+        {"date": "2026-11-06", "home": "Famalicao", "away": "Arouca", "home_goals": 1, "away_goals": 0, "home_xg": 1.76, "away_xg": 0.91, "odds": [2.2, 3.3, 3.1, 2.15, 1.67], "home_xg_real": 0.78, "away_xg_real": 0.21},
+        {"date": "2026-11-07", "home": "Alverca", "away": "Casa Pia", "home_goals": 1, "away_goals": 1, "home_xg": 1.8, "away_xg": 1.43, "odds": [1.71, 3.8, 4.33, 1.95, 1.85], "home_xg_real": 0.72, "away_xg_real": 0.95},
+        {"date": "2026-11-07", "home": "Sp Lisbon", "away": "Moreirense", "home_goals": 1, "away_goals": 0, "home_xg": 1.96, "away_xg": 0.78, "odds": [1.15, 7.5, 13.0, 1.44, 2.7], "home_xg_real": 2.0, "away_xg_real": 0.49},
+        {"date": "2026-11-08", "home": "Nacional", "away": "Academico Viseu", "home_goals": 1, "away_goals": 0, "home_xg": 2.17, "away_xg": 1.7, "odds": [3.0, 3.3, 2.3, 2.05, 1.75], "home_xg_real": 1.13, "away_xg_real": 0.63},
+        {"date": "2026-11-08", "home": "Santa Clara", "away": "Gil Vicente", "home_goals": 1, "away_goals": 2, "home_xg": 0.51, "away_xg": 1.94, "home_red": 1, "away_red": 0, "odds": [2.2, 3.1, 3.4, 2.5, 1.5], "home_xg_real": 0.75, "away_xg_real": 1.19},
+        {"date": "2026-11-08", "home": "Guimaraes", "away": "Porto", "home_goals": 1, "away_goals": 2, "home_xg": 2.05, "away_xg": 1.62, "odds": [4.75, 3.9, 1.62, 1.9, 1.95], "home_xg_real": 0.69, "away_xg_real": 1.62},
+        {"date": "2026-11-08", "home": "Estrela", "away": "Benfica", "home_goals": 2, "away_goals": 3, "home_xg": 1.0, "away_xg": 2.1, "odds": [10.0, 6.0, 1.22, 1.44, 2.7], "home_xg_real": 1.32, "away_xg_real": 1.06},
+        {"date": "2026-11-08", "home": "Rio Ave", "away": "Sp Braga", "home_goals": 0, "away_goals": 1, "home_xg": 0.79, "away_xg": 1.09, "odds": [6.0, 4.2, 1.49, 1.83, 2.03], "home_xg_real": 0.18, "away_xg_real": 1.85},
+        {"date": "2026-11-27", "home": "Maritimo", "away": "Nacional", "home_goals": 1, "away_goals": 2, "home_xg": 1.55, "away_xg": 1.46, "home_red": 1, "away_red": 0, "odds": [2.05, 3.25, 3.5, 2.3, 1.6], "home_xg_real": 0.95, "away_xg_real": 0.54},
+        {"date": "2026-11-28", "home": "Arouca", "away": "Rio Ave", "home_goals": 0, "away_goals": 0, "home_xg": 1.19, "away_xg": 1.07, "odds": [1.61, 3.8, 5.0, 1.95, 1.85], "home_xg_real": 1.27, "away_xg_real": 0.45},
+        {"date": "2026-11-28", "home": "Moreirense", "away": "Santa Clara", "home_goals": 0, "away_goals": 2, "home_xg": 1.27, "away_xg": 1.33, "odds": [3.1, 3.1, 2.35, 2.4, 1.53], "home_xg_real": 0.9, "away_xg_real": 0.49},
+        {"date": "2026-11-28", "home": "Academico Viseu", "away": "Alverca", "home_goals": 1, "away_goals": 2, "home_xg": 2.04, "away_xg": 1.78, "odds": [2.5, 3.2, 2.75, 2.0, 1.8], "home_xg_real": 2.23, "away_xg_real": 1.9},
+        {"date": "2026-11-28", "home": "Guimaraes", "away": "Estrela", "home_goals": 1, "away_goals": 1, "home_xg": 2.09, "away_xg": 0.81, "home_red": 0, "away_red": 1, "odds": [1.62, 3.75, 5.0, 1.85, 1.95], "home_xg_real": 0.9, "away_xg_real": 1.07},
+        {"date": "2026-11-29", "home": "Gil Vicente", "away": "Estoril", "home_goals": 4, "away_goals": 1, "home_xg": 2.63, "away_xg": 1.43, "odds": [1.76, 3.6, 4.33, 1.95, 1.85], "home_xg_real": 2.13, "away_xg_real": 1.21},
+        {"date": "2026-11-29", "home": "Porto", "away": "Sp Lisbon", "home_goals": 2, "away_goals": 0, "home_xg": 2.41, "away_xg": 0.95, "odds": [1.86, 3.5, 3.9, 1.85, 1.95], "home_xg_real": 1.86, "away_xg_real": 0.59},
+        {"date": "2026-11-30", "home": "Benfica", "away": "Famalicao", "home_goals": 4, "away_goals": 0, "home_xg": 3.24, "away_xg": 0.45, "odds": [1.15, 7.0, 13.0, 1.44, 2.7], "home_xg_real": 3.91, "away_xg_real": 0.85},
+        {"date": "2026-11-30", "home": "Casa Pia", "away": "Sp Braga", "home_goals": 1, "away_goals": 1, "home_xg": 1.39, "away_xg": 1.87, "home_red": 1, "away_red": 1, "odds": [7.0, 4.0, 1.45, 1.95, 1.85], "home_xg_real": 0.74, "away_xg_real": 2.41},
+        {"date": "2026-12-04", "home": "Sp Lisbon", "away": "Maritimo", "home_goals": 3, "away_goals": 2, "home_xg": 2.84, "away_xg": 1.2, "home_red": 1, "away_red": 0, "odds": [1.14, 6.5, 17.0, 1.48, 2.6], "home_xg_real": 1.52, "away_xg_real": 1.47},
+        {"date": "2026-12-05", "home": "Nacional", "away": "Benfica", "home_goals": 0, "away_goals": 4, "home_xg": 0.99, "away_xg": 2.92, "odds": [15.0, 7.5, 1.12, 1.36, 3.1], "home_xg_real": 0.34, "away_xg_real": 1.3},
+        {"date": "2026-12-05", "home": "Santa Clara", "away": "Porto", "home_goals": 2, "away_goals": 2, "home_xg": 1.45, "away_xg": 1.78, "odds": [7.5, 4.1, 1.42, 1.95, 1.85], "home_xg_real": 0.68, "away_xg_real": 1.01},
+        {"date": "2026-12-05", "home": "Sp Braga", "away": "Arouca", "home_goals": 3, "away_goals": 2, "home_xg": 2.39, "away_xg": 1.53, "home_red": 1, "away_red": 0, "odds": [1.53, 3.8, 6.0, 1.95, 1.85], "home_xg_real": 2.07, "away_xg_real": 1.99},
+        {"date": "2026-12-06", "home": "Estrela", "away": "Gil Vicente", "home_goals": 1, "away_goals": 0, "home_xg": 0.89, "away_xg": 1.68, "odds": [2.75, 3.25, 2.45, 2.05, 1.75], "home_xg_real": 0.28, "away_xg_real": 1.17},
+        {"date": "2026-12-06", "home": "Rio Ave", "away": "Casa Pia", "home_goals": 2, "away_goals": 2, "home_xg": 1.71, "away_xg": 1.7, "home_red": 1, "away_red": 0, "odds": [2.2, 3.2, 3.25, 2.05, 1.75], "home_xg_real": 0.75, "away_xg_real": 2.0},
+        {"date": "2026-12-06", "home": "Estoril", "away": "Guimaraes", "home_goals": 0, "away_goals": 0, "home_xg": 0.78, "away_xg": 0.6, "home_red": 1, "away_red": 0, "odds": [3.4, 3.6, 2.05, 1.75, 2.05], "home_xg_real": 0.86, "away_xg_real": 0.94},
+        {"date": "2026-12-06", "home": "Famalicao", "away": "Academico Viseu", "home_goals": 3, "away_goals": 1, "home_xg": 2.48, "away_xg": 1.3, "odds": [1.96, 3.4, 3.7, 2.0, 1.8], "home_xg_real": 2.46, "away_xg_real": 1.24},
+        {"date": "2026-12-07", "home": "Alverca", "away": "Moreirense", "home_goals": 4, "away_goals": 2, "home_xg": 2.34, "away_xg": 1.62, "odds": [1.9, 3.3, 4.0, 2.05, 1.75], "home_xg_real": 1.67, "away_xg_real": 0.5},
+        {"date": "2026-12-11", "home": "Academico Viseu", "away": "Arouca", "home_goals": 1, "away_goals": 1, "home_xg": 1.75, "away_xg": 0.98, "odds": [2.7, 3.25, 2.45, 1.9, 1.9], "home_xg_real": 2.53, "away_xg_real": 1.37},
+        {"date": "2026-12-12", "home": "Estoril", "away": "Santa Clara", "home_goals": 2, "away_goals": 0, "home_xg": 1.58, "away_xg": 1.97, "odds": [2.75, 3.25, 2.45, 2.08, 1.73], "home_xg_real": 1.22, "away_xg_real": 1.14},
+        {"date": "2026-12-12", "home": "Maritimo", "away": "Rio Ave", "home_goals": 1, "away_goals": 2, "home_xg": 1.63, "away_xg": 1.21, "odds": [2.0, 3.3, 3.6, 2.0, 1.8], "home_xg_real": 1.1, "away_xg_real": 1.45},
+        {"date": "2026-12-12", "home": "Gil Vicente", "away": "Sp Lisbon", "home_goals": 0, "away_goals": 4, "home_xg": 0.74, "away_xg": 3.51, "odds": [4.75, 3.7, 1.66, 1.8, 2.0], "home_xg_real": 1.12, "away_xg_real": 2.69},
+        {"date": "2026-12-13", "home": "Casa Pia", "away": "Nacional", "home_goals": 0, "away_goals": 1, "home_xg": 0.86, "away_xg": 0.81, "odds": [2.15, 3.3, 3.25, 2.2, 1.65], "home_xg_real": 1.4, "away_xg_real": 0.41},
+        {"date": "2026-12-13", "home": "Moreirense", "away": "Famalicao", "home_goals": 2, "away_goals": 2, "home_xg": 0.96, "away_xg": 1.29, "odds": [3.5, 3.0, 2.2, 2.25, 1.62], "home_xg_real": 0.9, "away_xg_real": 1.33},
+        {"date": "2026-12-13", "home": "Guimaraes", "away": "Alverca", "home_goals": 2, "away_goals": 1, "home_xg": 1.5, "away_xg": 1.47, "home_red": 1, "away_red": 0, "odds": [1.9, 3.4, 3.9, 1.95, 1.85], "home_xg_real": 0.58, "away_xg_real": 1.07},
+        {"date": "2026-12-13", "home": "Porto", "away": "Estrela", "home_goals": 3, "away_goals": 2, "home_xg": 2.72, "away_xg": 1.29, "odds": [1.14, 6.5, 17.0, 1.5, 2.5], "home_xg_real": 2.12, "away_xg_real": 1.08},
+        {"date": "2026-12-14", "home": "Benfica", "away": "Sp Braga", "home_goals": 3, "away_goals": 2, "home_xg": 3.63, "away_xg": 1.83, "odds": [1.42, 4.33, 7.0, 1.57, 2.35], "home_xg_real": 4.32, "away_xg_real": 0.45},
+        {"date": "2026-12-19", "home": "Alverca", "away": "Gil Vicente", "home_goals": 0, "away_goals": 1, "home_xg": 1.23, "away_xg": 1.39, "odds": [2.5, 3.25, 2.7, 2.1, 1.7], "home_xg_real": 0.99, "away_xg_real": 0.55},
+        {"date": "2026-12-19", "home": "Arouca", "away": "Casa Pia", "home_goals": 1, "away_goals": 1, "home_xg": 1.91, "away_xg": 1.72, "odds": [1.81, 3.3, 4.33, 2.1, 1.7], "home_xg_real": 1.87, "away_xg_real": 1.91},
+        {"date": "2026-12-20", "home": "Nacional", "away": "Moreirense", "home_goals": 1, "away_goals": 1, "home_xg": 1.54, "away_xg": 1.39, "odds": [2.6, 3.1, 2.75, 2.3, 1.6], "home_xg_real": 1.65, "away_xg_real": 0.97},
+        {"date": "2026-12-20", "home": "Estrela", "away": "Maritimo", "home_goals": 1, "away_goals": 1, "home_xg": 1.64, "away_xg": 1.72, "odds": [1.9, 3.5, 3.7, 1.95, 1.85], "home_xg_real": 0.68, "away_xg_real": 1.75},
+        {"date": "2026-12-20", "home": "Santa Clara", "away": "Guimaraes", "home_goals": 1, "away_goals": 1, "home_xg": 1.8, "away_xg": 1.5, "odds": [2.35, 3.3, 2.87, 2.1, 1.7], "home_xg_real": 1.96, "away_xg_real": 2.58},
+        {"date": "2026-12-21", "home": "Rio Ave", "away": "Benfica", "home_goals": 2, "away_goals": 5, "home_xg": 1.25, "away_xg": 3.24, "odds": [19.0, 8.5, 1.1, 1.29, 3.6], "home_xg_real": 0.51, "away_xg_real": 3.79},
+        {"date": "2026-12-21", "home": "Famalicao", "away": "Porto", "home_goals": 3, "away_goals": 4, "home_xg": 1.57, "away_xg": 3.09, "odds": [6.5, 4.33, 1.45, 1.8, 2.0], "home_xg_real": 0.66, "away_xg_real": 2.73},
+        {"date": "2026-12-22", "home": "Sp Braga", "away": "Academico Viseu", "home_goals": 3, "away_goals": 2, "home_xg": 3.05, "away_xg": 1.21, "odds": [1.45, 4.5, 6.5, 1.65, 2.2], "home_xg_real": 2.9, "away_xg_real": 0.77},
+        {"date": "2026-12-22", "home": "Sp Lisbon", "away": "Estoril", "home_goals": 3, "away_goals": 1, "home_xg": 2.68, "away_xg": 1.35, "odds": [1.15, 7.0, 13.0, 1.36, 3.1], "home_xg_real": 2.11, "away_xg_real": 1.45},
+        {"date": "2026-12-27", "home": "Santa Clara", "away": "Estrela", "home_goals": 4, "away_goals": 0, "home_xg": 2.59, "away_xg": 0.24, "odds": [1.9, 3.4, 3.9, 2.05, 1.75], "home_xg_real": 1.46, "away_xg_real": 0.13},
+        {"date": "2026-12-28", "home": "Maritimo", "away": "Sp Braga", "home_goals": 0, "away_goals": 2, "home_xg": 1.52, "away_xg": 2.07, "odds": [5.0, 3.8, 1.61, 1.95, 1.85], "home_xg_real": 1.14, "away_xg_real": 2.23},
+        {"date": "2026-12-28", "home": "Gil Vicente", "away": "Arouca", "home_goals": 1, "away_goals": 1, "home_xg": 1.34, "away_xg": 1.84, "odds": [2.0, 3.4, 3.6, 2.08, 1.73], "home_xg_real": 0.79, "away_xg_real": 1.52},
+        {"date": "2026-12-28", "home": "Porto", "away": "Nacional", "home_goals": 3, "away_goals": 1, "home_xg": 1.81, "away_xg": 0.85, "odds": [1.08, 11.0, 19.0, 1.33, 3.4], "home_xg_real": 0.96, "away_xg_real": 0.51}
+      ],
+      "fixtures": [
+        {"date": "2027-01-10", "home": "Academico Viseu", "away": "Casa Pia"},
+        {"date": "2027-01-10", "home": "Alverca", "away": "Maritimo"},
+        {"date": "2027-01-10", "home": "Arouca", "away": "Benfica"},
+        {"date": "2027-01-10", "home": "Estrela", "away": "Estoril"},
+        {"date": "2027-01-10", "home": "Famalicao", "away": "Guimaraes"},
+        {"date": "2027-01-10", "home": "Nacional", "away": "Gil Vicente"},
+        {"date": "2027-01-10", "home": "Rio Ave", "away": "Moreirense"},
+        {"date": "2027-01-10", "home": "Sp Braga", "away": "Porto"},
+        {"date": "2027-01-10", "home": "Sp Lisbon", "away": "Santa Clara"},
+        {"date": "2027-01-17", "home": "Academico Viseu", "away": "Benfica"},
+        {"date": "2027-01-17", "home": "Alverca", "away": "Porto"},
+        {"date": "2027-01-17", "home": "Arouca", "away": "Guimaraes"},
+        {"date": "2027-01-17", "home": "Casa Pia", "away": "Maritimo"},
+        {"date": "2027-01-17", "home": "Famalicao", "away": "Estoril"},
+        {"date": "2027-01-17", "home": "Nacional", "away": "Santa Clara"},
+        {"date": "2027-01-17", "home": "Rio Ave", "away": "Gil Vicente"},
+        {"date": "2027-01-17", "home": "Sp Braga", "away": "Moreirense"},
+        {"date": "2027-01-17", "home": "Sp Lisbon", "away": "Estrela"},
+        {"date": "2027-01-24", "home": "Benfica", "away": "Casa Pia"},
+        {"date": "2027-01-24", "home": "Estoril", "away": "Nacional"},
+        {"date": "2027-01-24", "home": "Estrela", "away": "Alverca"},
+        {"date": "2027-01-24", "home": "Gil Vicente", "away": "Sp Braga"},
+        {"date": "2027-01-24", "home": "Guimaraes", "away": "Sp Lisbon"},
+        {"date": "2027-01-24", "home": "Maritimo", "away": "Famalicao"},
+        {"date": "2027-01-24", "home": "Moreirense", "away": "Arouca"},
+        {"date": "2027-01-24", "home": "Porto", "away": "Rio Ave"},
+        {"date": "2027-01-24", "home": "Santa Clara", "away": "Academico Viseu"}
+      ],
+      "fixtures_source": "openfootball"
     }
   }
 }
