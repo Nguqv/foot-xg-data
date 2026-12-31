@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# Une seule mise à jour à la fois : la suivante attend la fin de la première.
+concurrency:
+  group: update-xg
+  cancel-in-progress: false
+
 jobs:
   update-xg:
     runs-on: ubuntu-latest
@@ -16,6 +21,8 @@ jobs:
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          ref: main # la dernière version, même si l'exécution a attendu son tour
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -29,8 +36,9 @@ jobs:
         run: python fetch_understat.py
 
       - name: Enregistrer xg_data.json dans le dépôt
+        # En cas de conflit, "-X theirs" garde le fichier qui vient d'être calculé.
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add xg_data.json
-          git diff --staged --quiet || (git commit -m "chore: mise à jour xG Football-Data" && git pull --rebase origin main && git push)
+          git diff --staged --quiet || (git commit -m "chore: mise à jour xG Football-Data" && git pull --rebase -X theirs origin main && git push)
