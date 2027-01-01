@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T21:26:52.679841+00:00",
+  "updated_at": "2027-01-01T00:32:36.750980+00:00",
   "season": "2026",
   "source": "football-data.co.uk",
   "leagues": {
@@ -578,7 +578,10 @@
         {"date": "2027-01-30", "time": "19:45", "home": "Angers", "away": "Le Havre"},
         {"date": "2027-01-30", "time": "19:45", "home": "Le Mans", "away": "Nice"},
         {"date": "2027-01-30", "time": "19:45", "home": "Paris FC", "away": "Auxerre"},
-        {"date": "2027-01-30", "time": "19:45", "home": "Toulouse", "away": "Lens"}
+        {"date": "2027-01-30", "time": "19:45", "home": "Toulouse", "away": "Lens"},
+        {"date": "2027-01-31", "time": "14:00", "home": "Rennes", "away": "Lorient"},
+        {"date": "2027-01-31", "time": "16:15", "home": "Marseille", "away": "Troyes"},
+        {"date": "2027-01-31", "time": "19:45", "home": "Lyon", "away": "Lille"}
       ],
       "fixtures_source": "fixturedownload.com"
     },
@@ -1266,7 +1269,12 @@
         {"date": "2027-01-30", "time": "12:30", "home": "Liverpool", "away": "Everton"},
         {"date": "2027-01-30", "time": "15:00", "home": "Aston Villa", "away": "Ipswich"},
         {"date": "2027-01-30", "time": "15:00", "home": "Newcastle", "away": "Brighton"},
-        {"date": "2027-01-30", "time": "17:30", "home": "Chelsea", "away": "Nott'm Forest"}
+        {"date": "2027-01-30", "time": "17:30", "home": "Chelsea", "away": "Nott'm Forest"},
+        {"date": "2027-01-31", "time": "14:00", "home": "Bournemouth", "away": "Fulham"},
+        {"date": "2027-01-31", "time": "14:00", "home": "Coventry", "away": "Leeds"},
+        {"date": "2027-01-31", "time": "14:00", "home": "Hull", "away": "Crystal Palace"},
+        {"date": "2027-01-31", "time": "14:00", "home": "Tottenham", "away": "Sunderland"},
+        {"date": "2027-01-31", "time": "16:30", "home": "Man City", "away": "Arsenal"}
       ],
       "fixtures_source": "fixturedownload.com"
     },
@@ -1942,7 +1950,17 @@
         {"date": "2027-01-24", "time": "00:00", "home": "Real Madrid", "away": "Betis"},
         {"date": "2027-01-24", "time": "00:00", "home": "Santander", "away": "Celta"},
         {"date": "2027-01-24", "time": "00:00", "home": "Sociedad", "away": "Malaga"},
-        {"date": "2027-01-24", "time": "00:00", "home": "Valencia", "away": "Sevilla"}
+        {"date": "2027-01-24", "time": "00:00", "home": "Valencia", "away": "Sevilla"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Ath Madrid", "away": "Espanol"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Barcelona", "away": "Valencia"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Betis", "away": "Elche"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Celta", "away": "Getafe"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Levante", "away": "Sociedad"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Malaga", "away": "Alaves"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Osasuna", "away": "La Coruna"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Sevilla", "away": "Ath Bilbao"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Vallecano", "away": "Real Madrid"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Villarreal", "away": "Santander"}
       ],
       "fixtures_source": "fixturedownload.com"
     },
@@ -2616,7 +2634,17 @@
         {"date": "2027-01-24", "time": "14:00", "home": "Como", "away": "Napoli"},
         {"date": "2027-01-24", "time": "17:00", "home": "Frosinone", "away": "Milan"},
         {"date": "2027-01-24", "time": "19:45", "home": "Juventus", "away": "Cagliari"},
-        {"date": "2027-01-25", "time": "19:45", "home": "Monza", "away": "Lazio"}
+        {"date": "2027-01-25", "time": "19:45", "home": "Monza", "away": "Lazio"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Atalanta", "away": "Fiorentina"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Cagliari", "away": "Parma"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Genoa", "away": "Lecce"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Lazio", "away": "Venezia"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Milan", "away": "Juventus"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Monza", "away": "Roma"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Napoli", "away": "Inter"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Sassuolo", "away": "Como"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Torino", "away": "Frosinone"},
+        {"date": "2027-01-31", "time": "00:00", "home": "Udinese", "away": "Bologna"}
       ],
       "fixtures_source": "fixturedownload.com"
     },
@@ -3793,7 +3821,16 @@
         {"date": "2027-01-24", "home": "Maritimo", "away": "Famalicao"},
         {"date": "2027-01-24", "home": "Moreirense", "away": "Arouca"},
         {"date": "2027-01-24", "home": "Porto", "away": "Rio Ave"},
-        {"date": "2027-01-24", "home": "Santa Clara", "away": "Academico Viseu"}
+        {"date": "2027-01-24", "home": "Santa Clara", "away": "Academico Viseu"},
+        {"date": "2027-01-31", "home": "Academico Viseu", "away": "Maritimo"},
+        {"date": "2027-01-31", "home": "Alverca", "away": "Sp Lisbon"},
+        {"date": "2027-01-31", "home": "Arouca", "away": "Porto"},
+        {"date": "2027-01-31", "home": "Benfica", "away": "Moreirense"},
+        {"date": "2027-01-31", "home": "Casa Pia", "away": "Gil Vicente"},
+        {"date": "2027-01-31", "home": "Famalicao", "away": "Santa Clara"},
+        {"date": "2027-01-31", "home": "Nacional", "away": "Guimaraes"},
+        {"date": "2027-01-31", "home": "Rio Ave", "away": "Estoril"},
+        {"date": "2027-01-31", "home": "Sp Braga", "away": "Estrela"}
       ],
       "fixtures_source": "openfootball"
     }
