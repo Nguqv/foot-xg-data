@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T21:25:16.540969+00:00",
+  "updated_at": "2027-01-02T00:29:40.206668+00:00",
   "season": "2026",
   "source": "football-data.co.uk",
   "leagues": {
@@ -1226,7 +1226,6 @@
         {"date": "2026-12-30", "home": "Ipswich", "away": "Chelsea", "home_goals": 0, "away_goals": 4, "home_xg": 0.37, "away_xg": 4.21, "odds": [5.25, 4.33, 1.6, 1.62, 2.3], "home_xg_real": 0.15, "away_xg_real": 1.51}
       ],
       "fixtures": [
-        {"date": "2027-01-01", "time": "20:00", "home": "Leeds", "away": "Everton", "odds": [1.8, 3.5, 4.75, 2.0, 1.8], "odds_open": [1.8, 3.5, 4.75, 2.0, 1.8], "odds_open_date": "2026-12-31"},
         {"date": "2027-01-02", "time": "12:30", "home": "Brighton", "away": "Man United", "odds": [1.83, 4.0, 3.9, 1.53, 2.5], "odds_open": [1.83, 4.0, 3.9, 1.53, 2.5], "odds_open_date": "2026-12-31"},
         {"date": "2027-01-02", "time": "15:00", "home": "Arsenal", "away": "Ipswich", "odds": [1.17, 8.0, 15.0, 1.44, 2.75], "odds_open": [1.17, 8.0, 15.0, 1.44, 2.75], "odds_open_date": "2026-12-31"},
         {"date": "2027-01-02", "time": "15:00", "home": "Brentford", "away": "Crystal Palace", "odds": [1.57, 4.33, 5.5, 1.57, 2.38], "odds_open": [1.57, 4.33, 5.5, 1.57, 2.38], "odds_open_date": "2026-12-31"},
@@ -1274,7 +1273,8 @@
         {"date": "2027-01-31", "time": "14:00", "home": "Coventry", "away": "Leeds"},
         {"date": "2027-01-31", "time": "14:00", "home": "Hull", "away": "Crystal Palace"},
         {"date": "2027-01-31", "time": "14:00", "home": "Tottenham", "away": "Sunderland"},
-        {"date": "2027-01-31", "time": "16:30", "home": "Man City", "away": "Arsenal"}
+        {"date": "2027-01-31", "time": "16:30", "home": "Man City", "away": "Arsenal"},
+        {"date": "2027-02-01", "time": "20:00", "home": "Brentford", "away": "Man United"}
       ],
       "fixtures_source": "fixturedownload.com"
     },
